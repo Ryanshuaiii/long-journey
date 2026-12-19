@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一本書的長途旅行簡報</title>
+<meta name="claude:search" content="一份十七頁的黑白網頁簡報，介紹畢業製作繪本《一本書的長途旅行》：計畫緣起、主題定位、預期受眾、SWOT 分析、選材倫理、視覺系統、製作規格、十三幅插畫、甘特圖與預期效益。可用方向鍵、按鈕或滑動逐頁瀏覽，插畫位置以待放空框標示。類似投影片或成果發表簡報。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfbfa,#0f0f0f);--ink:light-dark(#111,#ececec);--mut:light-dark(#676767,#9c9c9c);
+--rule:light-dark(#d2d2d2,#343434);--soft:light-dark(#efefed,#1a1a1a);--hatch:light-dark(rgba(0,0,0,.075),rgba(255,255,255,.08));
+--u:min(1vw,1.778vh);
+--fb:clamp(15px,calc(var(--u)*1.05),28px);--fs:clamp(13px,calc(var(--u)*.82),21px);
+--fh:clamp(24px,calc(var(--u)*2.9),78px);--fx:clamp(40px,calc(var(--u)*6.4),172px);
+--serif:"Noto Serif TC","Songti TC","PMingLiU",serif;--sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;--en:"Cormorant Garamond",Georgia,serif;
+--gx:max(5vw,16px);--gap:clamp(14px,calc(var(--u)*2),52px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:var(--fb)/1.6 var(--sans);overflow:hidden}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit}
+button{font:inherit;color:inherit}
+
+.deck{position:fixed;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;display:grid;grid-template-rows:auto 1fr auto;gap:var(--gap);padding:calc(var(--u)*2.2 + 10px) var(--gx) 14px}
+.hd,.ft{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:var(--fs);color:var(--mut)}
+.hd b{font-weight:500;color:var(--ink);font-family:var(--serif)}
+.hd nav{display:flex;gap:clamp(14px,calc(var(--u)*2.4),56px)}
+.hd nav a{text-decoration:none;padding:6px 0;border-bottom:1px solid transparent}
+.hd nav a.on{color:var(--ink);border-color:var(--ink)}
+.ft{min-height:44px}
+.bd{display:grid;align-content:center;gap:var(--gap)}
+
+.en{font:italic 500 clamp(22px,calc(var(--u)*2.6),70px)/1 var(--en);color:var(--mut)}
+h2{font:900 var(--fh)/1.2 var(--serif);letter-spacing:.02em}
+h3{font:700 calc(var(--fb)*1.05)/1.4 var(--sans);margin-bottom:.35em}
+.lead{color:var(--mut);max-width:38em}
+.sm{font-size:var(--fs);color:var(--mut)}
+.num{font:700 calc(var(--fb)*1.6)/1 var(--serif);display:block;margin-bottom:.3em}
+.rule{border-top:1px solid var(--ink);padding-top:.8em}
+.tag{display:inline-block;border:1px dashed var(--mut);color:var(--mut);font-size:var(--fs);padding:.15em .7em;border-radius:99px;margin-inline-start:.6em;vertical-align:middle;font-family:var(--sans);font-weight:500;letter-spacing:0}
+.cols{display:grid;gap:var(--gap)}
+
+.fr{position:relative;background:var(--soft) repeating-linear-gradient(135deg,var(--hatch) 0 1px,transparent 1px 11px);border:1px solid var(--rule);display:grid;place-items:center;text-align:center;font-size:var(--fs);color:var(--mut);padding:8px;width:100%}
+.fr span{background:var(--bg);padding:.25em .8em;line-height:1.4}
+.sq{aspect-ratio:1}.sp{aspect-ratio:2/1}.pt{aspect-ratio:4/3}
+
+/* cover */
+.cov{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center}
+.cov h1{font:900 var(--fx)/1.08 var(--serif);letter-spacing:.04em;margin:.25em 0 .35em}
+.cov .sub{font:500 calc(var(--fb)*1.25)/1.5 var(--serif)}
+.cov .en{font-size:clamp(34px,calc(var(--u)*5.2),140px);margin-top:.5em}
+.stack{position:relative;aspect-ratio:4/3.3;width:min(100%,62vh*1.25);justify-self:center}
+.stack .fr{position:absolute;width:78%;aspect-ratio:4/3;box-shadow:0 1px 0 var(--rule)}
+.stack .fr:nth-child(1){left:2%;top:4%;transform:rotate(-7deg)}
+.stack .fr:nth-child(2){left:14%;top:14%;transform:rotate(4deg)}
+.stack .fr:nth-child(3){left:20%;top:26%;transform:rotate(-1.5deg);border-color:var(--ink)}
+
+/* contents */
+.toc{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center}
+.toc ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--gap)}
+.toc li a{display:flex;gap:1em;align-items:baseline;text-decoration:none;padding:.7em 0;border-top:1px solid var(--rule)}
+.toc li a:hover,.toc li a:focus-visible{border-color:var(--ink)}
+.toc li i{font:700 normal calc(var(--fb)*1.3)/1 var(--serif);min-width:2em}
+.toc li span{font:700 calc(var(--fb)*1.15)/1.3 var(--serif)}
+
+/* origin */
+.org{grid-template-columns:minmax(0,1.5fr) minmax(0,.7fr);align-items:center}
+.org .q{background:var(--ink);color:var(--bg);padding:1em 1.2em;font:500 calc(var(--fb)*1.05)/1.6 var(--serif)}
+.org .q b{display:block;font:500 var(--fs)/1.4 var(--sans);opacity:.7;margin-bottom:.3em}
+.org .frs{display:grid;gap:var(--gap)}
+.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+/* theme */
+.thm{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:.5em}
+.chips span{border:1px solid var(--ink);padding:.15em .8em;border-radius:99px;font-size:var(--fs);color:var(--ink)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hero{font:900 calc(var(--fh)*.9)/1.2 var(--serif)}
+
+/* readers */
+.rdr{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:center}
+.big{font:900 clamp(64px,calc(var(--u)*11),300px)/.9 var(--serif);letter-spacing:-.02em}
+.aud{display:grid;gap:1em}
+.aud div{display:grid;grid-template-columns:6em 1fr;gap:1em;border-top:1px solid var(--rule);padding-top:.7em}
+.aud b{font-weight:700}
+.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.goal{border-top:2px solid var(--ink);padding-top:.7em}
+
+/* swot */
+.swot{grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border:1px solid var(--ink)}
+.swot>div{padding:clamp(14px,calc(var(--u)*1.6),40px);display:grid;grid-template-columns:auto 1fr;gap:0 1.2em;align-content:start}
+.swot>div:nth-child(1){border-right:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.swot>div:nth-child(2){border-bottom:1px solid var(--ink)}
+.swot>div:nth-child(3){border-right:1px solid var(--ink)}
+.swot>div:nth-child(1),.swot>div:nth-child(4){background:var(--ink);color:var(--bg)}
+.swot>div:nth-child(1) .sm,.swot>div:nth-child(4) .sm{color:inherit;opacity:.72}
+.swot .L{font:700 italic clamp(44px,calc(var(--u)*6),160px)/.85 var(--en);grid-row:span 2}
+.swot h3{margin:0 0 .4em}
+.swot li{padding-left:1em;text-indent:-1em;margin-bottom:.25em}
+.swot li::before{content:"・"}
+
+/* ethics */
+.eth{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+.rules li{display:grid;grid-template-columns:7em 1fr;gap:1em;border-top:1px solid var(--rule);padding:.45em 0}
+.rules b{font-weight:700}
+.tier{border:1px solid var(--ink);padding:1em 1.2em;display:grid;gap:.5em;align-content:start}
+.tier.no{border-style:dashed;border-color:var(--mut);color:var(--mut)}
+.tier.no h3{color:var(--mut)}
+
+/* visual */
+.era{display:grid;gap:.6em;align-content:start}
+.era dl{display:grid;grid-template-columns:3em 1fr;gap:.25em .6em;font-size:var(--fs)}
+.era dt{color:var(--mut)}
+.era dd{color:var(--ink)}
+
+/* spec */
+.spc{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);align-items:start}
+.figs{display:flex;flex-wrap:wrap;gap:var(--gap);margin-bottom:var(--gap)}
+.figs div b{display:block;font:900 clamp(40px,calc(var(--u)*5),130px)/1 var(--serif)}
+.figs div span{font-size:var(--fs);color:var(--mut)}
+.dl{display:grid;grid-template-columns:6em 1fr;gap:0}
+.dl dt,.dl dd{border-top:1px solid var(--rule);padding:.5em 0}
+.dl dt{font-weight:700}
+.todo{border:1px dashed var(--mut);padding:1em 1.2em}
+.todo li{display:grid;grid-template-columns:5em 1fr;gap:1em;padding:.55em 0;border-bottom:1px solid var(--rule)}
+.todo li span:last-child{border-bottom:1px solid var(--mut);min-height:1.4em}
+
+/* journey */
+.map{overflow-x:auto;padding-bottom:6px}
+.line{display:grid;grid-template-columns:repeat(13,minmax(70px,1fr));min-width:980px}
+.stop{text-align:center;position:relative;padding-top:2.2em;text-decoration:none;font-size:var(--fs)}
+.stop::before{content:"";position:absolute;top:.8em;left:0;right:0;border-top:1px solid var(--ink)}
+.stop:first-child::before{left:50%}.stop:last-child::before{right:50%}
+.stop::after{content:"";position:absolute;top:calc(.8em - 6px);left:calc(50% - 6px);width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--ink)}
+.stop:hover::after,.stop:focus-visible::after{background:var(--ink)}
+.stop i{font:700 normal calc(var(--fb)*1.2)/1 var(--serif);display:block;color:var(--ink);margin-bottom:.3em}
+.stop span{display:block;padding:0 4px;line-height:1.4}
+.grp{grid-row:2;border-top:2px solid var(--ink);margin:1.6em 6px 0;padding-top:.5em;font-size:var(--fs)}
+.grp b{display:block;font:700 calc(var(--fb)*1)/1.3 var(--serif)}
+.grp span{color:var(--mut)}
+
+/* showcase */
+.shw{grid-template-rows:auto 1fr}
+.shead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.5em 2em;border-bottom:1px solid var(--ink);padding-bottom:.6em}
+.shead p{color:var(--mut);font-size:var(--fs)}
+.works{display:grid;gap:var(--gap);align-items:start}
+.w3{grid-template-columns:minmax(0,.62fr) minmax(0,1fr) minmax(0,1fr)}
+.w4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.w3b{grid-template-columns:repeat(3,minmax(0,1fr))}
+.work{display:grid;gap:.55em;align-content:start}
+.work .fr{margin-bottom:.3em}
+.work h3{font:700 calc(var(--fb)*1.2)/1.3 var(--serif);margin:0;display:flex;gap:.5em;align-items:baseline}
+.work h3 i{font:italic 500 calc(var(--fb)*1.4)/1 var(--en);color:var(--mut)}
+.work p{font-size:var(--fs);line-height:1.6}
+.work .pg{color:var(--mut);font-size:var(--fs)}
+
+/* gantt */
+.gt{display:grid;grid-template-columns:minmax(8em,1.1fr) repeat(5,minmax(0,1fr));border-top:1px solid var(--ink);min-width:640px}
+.gt>div{border-bottom:1px solid var(--rule);padding:.55em .4em;display:flex;align-items:center}
+.gt .mh{font:700 var(--fs)/1.2 var(--sans);color:var(--mut);border-left:1px solid var(--rule)}
+.gt .ph{font-weight:700;font-size:var(--fs)}
+.gt .ph small{display:block;font-weight:400;color:var(--mut)}
+.gt .ph{flex-direction:column;align-items:flex-start;justify-content:center}
+.gt .bar{background:var(--ink);color:var(--bg);font-size:var(--fs);padding:.35em .7em;margin:.35em .2em;border-radius:2px;line-height:1.35}
+.gt .bar.lt{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.gt .ms{grid-column:2/-1;position:relative;height:2.6em;border:0}
+.gt .ms span{position:absolute;top:.4em;font-size:var(--fs);white-space:nowrap;display:flex;gap:.4em;align-items:center}
+.gt .ms span::before{content:"";width:.7em;height:.7em;background:var(--ink);transform:rotate(45deg)}
+
+/* benefit */
+.bf .figs{border-bottom:1px solid var(--ink);padding-bottom:var(--gap);margin:0}
+.bf .figs div{flex:1 1 12em}
+
+/* end */
+.end{justify-items:start;align-content:center}
+.end .en{font-size:clamp(48px,calc(var(--u)*8),210px);color:var(--ink)}
+.end h2{font-size:calc(var(--fh)*1.1);max-width:20em}
+.mem{display:flex;flex-wrap:wrap;gap:.4em 2.4em;font-size:var(--fs)}
+.mem b{font-weight:700;color:var(--ink);margin-right:.5em}
+.sid{display:inline-block;width:6.2em;height:1.1em;vertical-align:-.2em;border-bottom:1px solid var(--rule)}
+
+/* controls */
+.bar-p{position:fixed;top:0;left:0;height:3px;background:var(--ink);width:0;transition:width .3s;z-index:3}
+.ctl{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:4px;background:var(--bg);border:1px solid var(--rule);border-radius:99px;padding:3px;z-index:3}
+.ctl button{width:44px;height:38px;border:0;background:none;border-radius:99px;cursor:pointer;font-size:18px}
+.ctl button:hover{background:var(--soft)}
+.ctl button:disabled{opacity:.3;cursor:default}
+.ctl output{font-size:13px;color:var(--mut);min-width:4.5em;text-align:center;font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+@media (max-width:900px),(max-aspect-ratio:1/1){
+ body{font-size:15px}
+ .slide{grid-template-rows:auto auto auto;align-content:start;padding-bottom:70px}
+ .bd{align-content:start}
+ .cov,.toc,.org,.thm,.rdr,.eth,.spc{grid-template-columns:minmax(0,1fr)}
+ .four,.w4{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .w3,.w3b{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .ft span:last-child{display:none}
+ .stack{width:min(100%,420px)}
+}
+@media (max-width:560px){
+ .three,.four,.w4,.w3,.w3b,.toc ol,.swot{grid-template-columns:minmax(0,1fr)}
+ .swot>div{border:0!important;border-bottom:1px solid var(--ink)!important}
+ .hd nav{display:none}
+ .aud div{grid-template-columns:1fr;gap:.2em}
+}
+@media (prefers-reduced-motion:reduce){.bar-p{transition:none}}
+</style>
+</head>
+<body>
+<div class="bar-p" id="prog"></div>
+<main class="deck" id="deck">
+
+<!-- 1 封面 -->
+<section class="slide" data-sec="0" aria-label="封面">
+ <header class="hd"><b>一本書的長途旅行</b><nav><a href="#p3" data-go="3">緣起</a><a href="#p10" data-go="10">作品</a><a href="#p15" data-go="15">進度</a></nav></header>
+ <div class="bd cov">
+  <div>
+   <p class="sm">畢業製作　成果發表</p>
+   <h1>一本書的<br>長途旅行</h1>
+   <p class="sub">聖經起源與流傳的繪本轉譯</p>
+   <p class="en">Long Journey</p>
+  </div>
+  <div class="stack" aria-label="插畫空框">
+   <div class="fr"><span>插畫待放｜跨頁</span></div>
+   <div class="fr"><span>插畫待放｜跨頁</span></div>
+   <div class="fr"><span>插畫待放｜繪本封面</span></div>
+  </div>
+ </div>
+ <footer class="ft"><span>文創四甲　張家寶　林君羿　張哲亞</span><span>2026.12</span></footer>
+</section>
+
+<!-- 2 目錄 -->
+<section class="slide" data-sec="0" aria-label="目錄">
+ <header class="hd"><b>一本書的長途旅行</b><nav><a href="#p3" data-go="3">緣起</a><a href="#p10" data-go="10">作品</a><a href="#p15" data-go="15">進度</a></nav></header>
+ <div class="bd toc">
+  <div>
+   <p class="en">Contents</p>
+   <h2 style="font-size:calc(var(--fh)*1.4);margin:.2em 0 .5em">目錄</h2>
+   <p class="lead">先交代計畫的緣起、定位與受眾，再說明分析、選材、視覺與製作規格，接著依旅程順序展示 13 幅繪本插畫，最後是時程與預期效益。</p>
+  </div>
+  <ol>
+   <li><a href="#p3" data-go="3"><i>01</i><span>計畫緣起</span></a></li>
+   <li><a href="#p4" data-go="4"><i>02</i><span>主題定位</span></a></li>
+   <li><a href="#p5" data-go="5"><i>03</i><span>預期受眾</span></a></li>
+   <li><a href="#p6" data-go="6"><i>04</i><span>SWOT 分析</span></a></li>
+   <li><a href="#p7" data-go="7"><i>05</i><span>選材與倫理</span></a></li>
+   <li><a href="#p8" data-go="8"><i>06</i><span>視覺系統</span></a></li>
+   <li><a href="#p9" data-go="9"><i>07</i><span>製作規格</span></a></li>
+   <li><a href="#p10" data-go="10"><i>08</i><span>作品十三幅</span></a></li>
+   <li><a href="#p15" data-go="15"><i>09</i><span>甘特圖</span></a></li>
+   <li><a href="#p16" data-go="16"><i>10</i><span>預期效益</span></a></li>
+  </ol>
+ </div>
+ <footer class="ft"><span>目錄</span><span>2026.12</span></footer>
+</section>
+
+<!-- 3 計畫緣起 -->
+<section class="slide" data-sec="1" aria-label="計畫緣起">
+ <header class="hd"><b>一本書的長途旅行</b><nav><a href="#p3" data-go="3">緣起</a><a href="#p10" data-go="10">作品</a><a href="#p15" data-go="15">進度</a></nav></header>
+ <div class="bd org">
+  <div class="cols">
+   <div>
+    <p class="en">Origin</p>
+    <h2 style="margin:.3em 0 .5em">今天隨手可得的一本書，<br>其實走過了很長的一段路。</h2>
+    <p class="lead">從莎草紙與羊皮卷上的文字、文士一字一字的抄寫，到印刷術普及、被翻譯成各種語言，最後才成為我們手中的中文聖經。然而多數人對聖經的印象，停留在「宗教書」或零散的故事。</p>
+   </div>
+   <p class="q"><b>研究問題</b>如何在繪本中清楚區分「信仰上的說法」與「歷史上的考證」，同時尊重信徒的信仰？</p>
+   <div>
+    <h3>問題意識</h3>
+    <div class="cols three">
+     <p class="rule sm"><span class="num">01</span>多數人熟悉聖經裡的故事，卻不清楚聖經本身如何形成。</p>
+     <p class="rule sm"><span class="num">02</span>網路資料混合信仰見證與歷史考據，年代與數字時有出入。</p>
+     <p class="rule sm"><span class="num">03</span>不同教派的書卷數不同：基督新教 66 卷、天主教 73 卷。</p>
+    </div>
+   </div>
+  </div>
+  <div class="frs">
+   <div class="fr pt"><span>插畫待放｜古代篇書卷</span></div>
+   <div class="fr pt"><span>插畫待放｜文士</span></div>
+  </div>
+ </div>
+ <footer class="ft"><span>01　計畫緣起</span><span>2026.12</span></footer>
+</section>
+
+<!-- 4 主題定位 -->
+<section class="slide" data-sec="1" aria-label="主題定位">
+ <header class="hd"><b>一本書的長途旅行</b><nav><a href="#p3" data-go="3" class="on">緣起</a><a href="#p10" data-go="10">作品</a><a href="#p15" data-go="15">進度</a></nav></header>
+ <div class="bd thm">
+  <div class="cols">
+   <p class="en">The Book Itself</p>
+   <h2>不是把聖經裡的故事再講一次，而是講「這本書本身」的故事。</h2>
+   <div>
+    <h3>為什麼是「長途旅行」</h3>
+    <p class="sm" style="color:var(--ink)">把聖經的形成與流傳比喻成一趟旅程：從古代以色列出發，經過文士、修道院、翻譯者與印刷機，最後來到台灣讀者手上。關注的是這本書如何被傳下來，而不是判定哪一種信仰更好。</p>
+   </div>
+   <div class="chips" aria-label="關鍵字"><span>書卷</span><span>傳承</span><span>旅程</span><span>抄寫</span><span>翻譯</span><span>守護</span><span>文化轉譯</span><span>繪本</span><span>尊重</span></div>
+  </div>
+  <div class="cols">
+   <div class="fr sp"><span>插畫待放｜序章或角色設定圖</span></div>
+   <div class="duo">
+    <div class="fr sq"><span>小禾</span></div>
+    <div class="fr sq"><span>卷卷</span></div>
+   </div>
+   <div class="rule">
+    <p class="sm">主角</p>
+    <p class="hero">小禾 × 卷卷</p>
+    <p class="sm">一位現代台灣孩子，與一捲會說話的古書卷（名稱暫定），從家中書架上的舊聖經出發，穿越時空。</p>
+   </div>
+  </div>
+ </div>
+ <footer class="ft"><span>02　主題定位</span><span>2026.12</span></footer>
+</section>
+
+<!-- 5 預期受眾 -->
+<section class="slide" data-sec="1" aria-label="預期受眾">
+ <header class="hd"><b>一本書的長途旅行</b><nav><a href="#p3" data-go="3" class="on">緣起</a><a href="#p10" data-go="10">作品</a><a href="#p15" data-go="15">進度</a></nav></header>
+ <div class="bd">
+  <div class="cols rdr">
+   <div>
+    <p class="en">Readers</p>
+    <p class="sm" style="margin-top:1em">主要受眾</p>
+    <p class="big">10–15</p>
+    <p style="font:700 calc(var(--fb)*1.2)/1.5 var(--serif);margin-top:.4em">歲的兒童與青少年，以及親子共讀的家庭。</p>
+   </div>
+   <div class="aud">
+    <div><b>次要受眾</b><p class="sm" style="color:var(--ink)">主日學老師、宗教教育與歷史教師、文化工作者，重視資料正確、來源標示與教學可用性。</p></div>
+    <div><b>延伸受眾</b><p class="sm" style="color:var(--ink)">無特定信仰或不同信仰背景、對聖經好奇的成人，需要不說教、不要求表態的閱讀方式。</p></div>
+   </div>
+  </div>
+  <div>
+   <h3>讀者體驗目標</h3>
+   <div class="cols four">
+    <div class="goal"><h3>看得懂</h3><p class="sm">每個跨頁標示地點與年代，書末附時間軸與名詞小辭典。</p></div>
+    <div class="goal"><h3>讀得下去</h3><p class="sm">以角色與旅程串起史實，讓知識藏在故事裡。</p></div>
+    <div class="goal"><h3>能表達</h3><p class="sm">在回饋牆寫下想傳下去的一句話。</p></div>
+    <div class="goal"><h3>不強迫</h3><p class="sm">不要求讀者信仰、祈禱或表明宗教立場。</p></div>
+   </div>
+  </div>
+ </div>
+ <footer class="ft"><span>03　預期受眾</span><span>2026.12</span></footer>
+</section>
+
+<!-- 6 SWOT -->
+<section class="slide" data-sec="1" aria-label="SWOT 分析">
+ <header class="hd"><b>一本書的長途旅行</b><nav><a href="#p3" data-go="3" class="on">緣起</a><a href="#p10" data-go="10">作品</a><a href="#p15" data-go="15">進度</a></nav></header>
+ <div class="bd">
+  <h2>SWOT 分析<span class="tag">起草，待團隊確認</span></h2>
+  <div class="cols swot">
+   <div><span class="L">S</span><h3>優勢</h3><ul class="sm"><li>題材少見：講「這本書本身」的歷史，不重述聖經故事。</li><li>三級選材與敘事倫理準則，內容來源可追溯。</li><li>四個時代四種質感，畫面一眼就能分辨時代。</li><li>小禾與卷卷帶路，孩子容易代入。</li></ul></div>
+   <div><span class="L">W</span><h3>劣勢</h3><ul class="sm"><li>宗教題材容易被誤認為宣教讀物。</li><li>部分年代與說法仍在查證，資料工作量大。</li><li>約 30 頁、四種媒材，繪製時程緊。</li></ul></div>
+   <div><span class="L">O</span><h3>機會</h3><ul class="sm"><li>兒童聖經繪本多講故事、少談歷史，市場有空缺。</li><li>親子共讀與歷史、宗教課程需要可用的教材。</li><li>華語、台語、客語、原住民族語譯本是在地切入點。</li><li>成果展回饋牆能直接蒐集讀者意見。</li></ul></div>
+   <div><span class="L">T</span><h3>威脅</h3><ul class="sm"><li>不同信仰背景的讀者對內容的敏感度不同。</li><li>網路說法分歧，內容正確性容易受到質疑。</li><li>印刷打樣與展覽籌備的成本與時間壓力。</li></ul></div>
+  </div>
+ </div>
+ <footer class="ft"><span>04　SWOT 分析</span><span>2026.12</span></footer>
+</section>
+
+<!-- 7 選材與敘事倫理 -->
+<section class="slide" data-sec="1" aria-label="選材與敘事倫理">
+ <header class="hd"><b>一本書的長途旅行</b><nav><a href="#p3" data-go="3" class="on">緣起</a><a href="#p10" data-go="10">作品</a><a href="#p15" data-go="15">進度</a></nav></header>
+ <div class="bd">
+  <div class="cols eth">
+   <div>
+    <p class="en">Ethics</p>
+    <h2 style="margin:.3em 0 .5em">說得好懂，也要說得負責。</h2>
+    <p class="lead">參考資料中有些說法彼此出入。我們把素材分成三級，不確定的內容寧可標示「據說」，也不簡化成定論。</p>
+   </div>
+   <div>
+    <h3>敘事倫理準則</h3>
+    <ul class="rules sm" style="color:var(--ink)">
+     <li><b>來源可追溯</b><span>每個年代、人物與事件都標示出處。</span></li>
+     <li><b>區分信仰與史實</b><span>以「基督徒相信」「傳統上認為」呈現信仰說法。</span></li>
+     <li><b>不混淆傳統</b><span>標示天主教、東正教與基督新教的差異。</span></li>
+     <li><b>不貶低他者</b><span>不以醜化其他宗教或民族推進情節。</span></li>
+     <li><b>邀請檢視</b><span>定稿前請至少 2 位不同宗教背景者閱讀。</span></li>
+    </ul>
+   </div>
+  </div>
+  <div class="cols three">
+   <div class="tier"><h3><span class="num">01</span>可優先採用</h3><p class="sm" style="color:var(--ink)">文士抄寫、古抄本（梵諦岡、西乃、亞歷山大）、死海古卷、七十士譯本、武加大譯本、中文和合本</p><p class="sm">歷史上較有共識，作為故事主線，仍標示年代與來源。</p></div>
+   <div class="tier"><h3><span class="num">02</span>需查證後使用</h3><p class="sm" style="color:var(--ink)">康士坦丁與三大抄本的關係、文士抄寫規矩的細節、利瑪竇譯經的說法、各抄本與譯本的年代數字</p><p class="sm">比對學術資料後修正，或改以「傳說」「據說」呈現。</p></div>
+   <div class="tier no"><h3><span class="num">03</span>不放入繪本</h3><p class="sm">預言應驗的論證、猶太民族苦難史與復國、以考古「證明」聖經的論述</p><p class="sm">涉及信仰詮釋與現代政治；如需提及，改於延伸資料客觀說明。</p></div>
+  </div>
+ </div>
+ <footer class="ft"><span>05　選材與敘事倫理</span><span>2026.12</span></footer>
+</section>
+
+<!-- 8 視覺系統 -->
+<section class="slide" data-sec="1" aria-label="視覺系統">
+ <header class="hd"><b>一本書的長途旅行</b><nav><a href="#p3" data-go="3" class="on">緣起</a><a href="#p10" data-go="10">作品</a><a href="#p15" data-go="15">進度</a></nav></header>
+ <div class="bd">
+  <div>
+   <p class="en">Textures</p>
+   <h2 style="margin:.3em 0 .4em">四個時代，四種質感</h2>
+   <p class="lead">每一篇章使用不同的色彩、媒材與造型，讓讀者從畫面的質地感受時代的變化。服飾與器物參考考古資料，避免異國情調式的刻板描繪。</p>
+  </div>
+  <div class="cols four">
+   <div class="era"><div class="fr pt"><span>代表畫面／色票試作</span></div><h3>古代篇<span class="sm">　寫作與抄寫</span></h3><dl><dt>色彩</dt><dd>沙黃・陶土橘・羊皮米白・墨黑</dd><dt>媒材</dt><dd>水彩＋紙紋肌理，莎草紙與羊皮質感</dd><dt>造型</dt><dd>帳棚、書卷、蘆葦筆、油燈、手寫字形</dd></dl></div>
+   <div class="era"><div class="fr pt"><span>代表畫面／色票試作</span></div><h3>抄本與翻譯篇<span class="sm">　書卷變成書本</span></h3><dl><dt>色彩</dt><dd>深藍・羊皮米白・暗紅・金色點綴</dd><dt>媒材</dt><dd>水彩＋金色描線、裝飾邊框</dd><dt>造型</dt><dd>拱窗、書架、抄本裝訂、裝飾首字母</dd></dl></div>
+   <div class="era"><div class="fr pt"><span>代表畫面／色票試作</span></div><h3>印刷與發現篇<span class="sm">　從手抄到印刷</span></h3><dl><dt>色彩</dt><dd>墨黑・鐵灰・紙白・洞穴赭色</dd><dt>媒材</dt><dd>版畫感筆觸、活字與網點紋理</dd><dt>造型</dt><dd>印刷機、活字、陶罐、山洞</dd></dl></div>
+   <div class="era"><div class="fr pt"><span>代表畫面／色票試作</span></div><h3>回到台灣篇<span class="sm">　多元的讀者</span></h3><dl><dt>色彩</dt><dd>明亮暖色・木色・天空藍</dd><dt>媒材</dt><dd>數位插畫＋手繪肌理</dd><dt>造型</dt><dd>台灣家庭、書店、圖書館、各語言書背</dd></dl></div>
+  </div>
+ </div>
+ <footer class="ft"><span>06　視覺系統</span><span>2026.12</span></footer>
+</section>
+
+<!-- 9 製作規格 -->
+<section class="slide" data-sec="1" aria-label="製作規格">
+ <header class="hd"><b>一本書的長途旅行</b><nav><a href="#p3" data-go="3" class="on">緣起</a><a href="#p10" data-go="10">作品</a><a href="#p15" data-go="15">進度</a></nav></header>
+ <div class="bd">
+  <h2>製作規格<span class="tag">部分起草，空格待填</span></h2>
+  <div class="cols spc">
+   <div>
+    <div class="figs">
+     <div><b>約 30</b><span>頁原創繪本</span></div>
+     <div><b>5</b><span>個篇章</span></div>
+     <div><b>4</b><span>種媒材質感</span></div>
+    </div>
+    <dl class="dl sm" style="color:var(--ink)">
+     <dt>形式</dt><dd>原創繪本，每個跨頁代表一個時代或重要事件，畫面為主、文字為輔。</dd>
+     <dt>篇章</dt><dd>序章、古代與新約篇、抄本與翻譯篇、印刷與發現篇、台灣篇。</dd>
+     <dt>媒材</dt><dd>水彩＋紙紋肌理／水彩＋金色描線／版畫感筆觸與網點／數位插畫＋手繪肌理。</dd>
+     <dt>分鏡</dt><dd>30 頁黑白分鏡，試讀後再進入彩色完稿。</dd>
+     <dt>書末附錄</dt><dd>時間軸、名詞小辭典。</dd>
+     <dt>延伸製作</dt><dd>時間軸摺頁、展板、互動回饋牆、延伸文創品。</dd>
+    </dl>
+   </div>
+   <div class="todo">
+    <h3>印刷規格（待團隊決定）</h3>
+    <ul class="sm">
+     <li><span>開本尺寸</span><span></span></li>
+     <li><span>內頁紙材</span><span></span></li>
+     <li><span>封面紙材</span><span></span></li>
+     <li><span>裝訂方式</span><span></span></li>
+     <li><span>印刷方式</span><span></span></li>
+     <li><span>印量</span><span></span></li>
+    </ul>
+   </div>
+  </div>
+ </div>
+ <footer class="ft"><span>07　製作規格</span><span>2026.12</span></footer>
+</section>
+
+<!-- 10 旅程地圖 -->
+<section class="slide" data-sec="2" aria-label="旅程地圖">
+ <header class="hd"><b>一本書的長途旅行</b><nav><a href="#p3" data-go="3">緣起</a><a href="#p10" data-go="10" class="on">作品</a><a href="#p15" data-go="15">進度</a></nav></header>
+ <div class="bd">
+  <div>
+   <p class="en">Journey</p>
+   <h2 style="margin:.3em 0 .4em">十三幅畫，依時間順序排列。</h2>
+   <p class="lead">從曠野的帳棚，到台灣的書架。點選任一站可跳到該幅作品。</p>
+  </div>
+  <div class="map">
+   <div class="line">
+    <a class="stop" href="#p11" data-go="11"><i>01</i><span>封面</span></a>
+    <a class="stop" href="#p11" data-go="11"><i>02</i><span>序章</span></a>
+    <a class="stop" href="#p11" data-go="11"><i>03</i><span>一座小圖書館</span></a>
+    <a class="stop" href="#p12" data-go="12"><i>04</i><span>開始寫下</span></a>
+    <a class="stop" href="#p12" data-go="12"><i>05</i><span>一絲不苟的文士</span></a>
+    <a class="stop" href="#p12" data-go="12"><i>06</i><span>在亞歷山卓翻譯</span></a>
+    <a class="stop" href="#p12" data-go="12"><i>07</i><span>一封封傳出去的信</span></a>
+    <a class="stop" href="#p13" data-go="13"><i>08</i><span>從書卷到書本</span></a>
+    <a class="stop" href="#p13" data-go="13"><i>09</i><span>被藏起來的字</span></a>
+    <a class="stop" href="#p13" data-go="13"><i>10</i><span>伯利恆的書房</span></a>
+    <a class="stop" href="#p14" data-go="14"><i>11</i><span>會「印」字的機器</span></a>
+    <a class="stop" href="#p14" data-go="14"><i>12</i><span>牧童與陶罐</span></a>
+    <a class="stop" href="#p14" data-go="14"><i>13</i><span>回到我們手上</span></a>
+    <div class="grp" style="grid-column:1/4"><b>序章</b><span>現代・家中書架</span></div>
+    <div class="grp" style="grid-column:4/8"><b>古代與新約篇</b><span>約主前 15 世紀—主後 1 世紀</span></div>
+    <div class="grp" style="grid-column:8/11"><b>抄本與翻譯篇</b><span>4—5 世紀</span></div>
+    <div class="grp" style="grid-column:11/13"><b>印刷與發現篇</b><span>1450 年代—1947</span></div>
+    <div class="grp" style="grid-column:13/14"><b>台灣篇</b><span>今天</span></div>
+   </div>
+  </div>
+ </div>
+ <footer class="ft"><span>08　旅程地圖</span><span>2026.12</span></footer>
+</section>
+
+<!-- 11 作品 序章 -->
+<section class="slide" data-sec="2" aria-label="作品：序章">
+ <header class="hd"><b>一本書的長途旅行</b><nav><a href="#p3" data-go="3">緣起</a><a href="#p10" data-go="10" class="on">作品</a><a href="#p15" data-go="15">進度</a></nav></header>
+ <div class="bd shw">
+  <div class="shead"><h2>序章</h2><p>作品 01–03　現代・家中書架</p></div>
+  <div class="works w3">
+   <article class="work"><div class="fr sq"><span>插畫待放｜P1</span></div><h3><i>01</i>封面</h3><p>小禾抱著一本厚厚的書，書頁縫隙透出光，卷卷從書裡探出頭。</p><span class="pg">P1　序章</span></article>
+   <article class="work"><div class="fr sp"><span>插畫待放｜P2–3 跨頁</span></div><h3><i>02</i>序章</h3><p>小禾在家中書架找到一本舊聖經，舊書籤落下，書卷精靈「卷卷」出現。</p><span class="pg">P2–3　序章</span></article>
+   <article class="work"><div class="fr sp"><span>插畫待放｜P4–5 跨頁</span></div><h3><i>03</i>一座小圖書館</h3><p>聖經化身成一整排書架，每一本小書都是不同作者、不同年代寫的。</p><span class="pg">P4–5　序章</span></article>
+  </div>
+ </div>
+ <footer class="ft"><span>08　作品 01–03 / 13</span><span>2026.12</span></footer>
+</section>
+
+<!-- 12 作品 古代與新約篇 -->
+<section class="slide" data-sec="2" aria-label="作品：古代與新約篇">
+ <header class="hd"><b>一本書的長途旅行</b><nav><a href="#p3" data-go="3">緣起</a><a href="#p10" data-go="10" class="on">作品</a><a href="#p15" data-go="15">進度</a></nav></header>
+ <div class="bd shw">
+  <div class="shead"><h2>古代與新約篇</h2><p>作品 04–07　約主前 15 世紀—主後 1 世紀　水彩＋紙紋肌理</p></div>
+  <div class="works w4">
+   <article class="work"><div class="fr sp"><span>插畫待放｜P6–7</span></div><h3><i>04</i>開始寫下</h3><p>曠野中的帳棚，一位老人在書卷上書寫，遠方是山與星空。</p><span class="pg">P6–7　古代篇</span></article>
+   <article class="work"><div class="fr sp"><span>插畫待放｜P10–11</span></div><h3><i>05</i>一絲不苟的文士</h3><p>油燈下，文士逐行數字母；寫錯一字，整張重抄。</p><span class="pg">P10–11　古代篇</span></article>
+   <article class="work"><div class="fr sp"><span>插畫待放｜P12–13</span></div><h3><i>06</i>在亞歷山卓翻譯</h3><p>埃及亞歷山卓的圖書館裡，學者們把希伯來文譯成希臘文。</p><span class="pg">P12–13　古代篇</span></article>
+   <article class="work"><div class="fr sp"><span>插畫待放｜P14–15</span></div><h3><i>07</i>一封封傳出去的信</h3><p>使徒在燈下寫信，信使走過羅馬大道、搭船渡海。</p><span class="pg">P14–15　新約篇</span></article>
+  </div>
+ </div>
+ <footer class="ft"><span>08　作品 04–07 / 13</span><span>2026.12</span></footer>
+</section>
+
+<!-- 13 作品 抄本與翻譯篇 -->
+<section class="slide" data-sec="2" aria-label="作品：抄本與翻譯篇">
+ <header class="hd"><b>一本書的長途旅行</b><nav><a href="#p3" data-go="3">緣起</a><a href="#p10" data-go="10" class="on">作品</a><a href="#p15" data-go="15">進度</a></nav></header>
+ <div class="bd shw">
+  <div class="shead"><h2>抄本與翻譯篇</h2><p>作品 08–10　4—5 世紀　水彩＋金色描線</p></div>
+  <div class="works w3b">
+   <article class="work"><div class="fr sp"><span>插畫待放｜P16–17</span></div><h3><i>08</i>從書卷到書本</h3><p>捲起來的書卷變成可以翻頁的冊子；三本古抄本並排登場。</p><span class="pg">P16–17　抄本篇</span></article>
+   <article class="work"><div class="fr sp"><span>插畫待放｜P18–19</span></div><h3><i>09</i>被藏起來的字</h3><p>一張舊羊皮紙上，被刮掉的字在藥水下慢慢浮現。</p><span class="pg">P18–19　抄本篇</span></article>
+   <article class="work"><div class="fr sp"><span>插畫待放｜P20–21</span></div><h3><i>10</i>伯利恆的書房</h3><p>耶柔米在伯利恆的書房裡，被書卷與燭光包圍。</p><span class="pg">P20–21　翻譯篇</span></article>
+  </div>
+ </div>
+ <footer class="ft"><span>08　作品 08–10 / 13</span><span>2026.12</span></footer>
+</section>
+
+<!-- 14 作品 印刷、發現與台灣篇 -->
+<section class="slide" data-sec="2" aria-label="作品：印刷、發現與台灣篇">
+ <header class="hd"><b>一本書的長途旅行</b><nav><a href="#p3" data-go="3">緣起</a><a href="#p10" data-go="10" class="on">作品</a><a href="#p15" data-go="15">進度</a></nav></header>
+ <div class="bd shw">
+  <div class="shead"><h2>印刷、發現與台灣篇</h2><p>作品 11–13　1450 年代—今天　版畫感筆觸／數位插畫＋手繪肌理</p></div>
+  <div class="works w3b">
+   <article class="work"><div class="fr sp"><span>插畫待放｜P22–23</span></div><h3><i>11</i>會「印」字的機器</h3><p>古騰堡印刷機印出一張張書頁；路德、丁道爾拿著自己的譯本。</p><span class="pg">P22–23　印刷篇</span></article>
+   <article class="work"><div class="fr sp"><span>插畫待放｜P24–25</span></div><h3><i>12</i>牧童與陶罐</h3><p>1947 年，牧童在死海邊的山洞找迷失的羊，發現裝著古卷的陶罐。</p><span class="pg">P24–25　發現篇</span></article>
+   <article class="work"><div class="fr sp"><span>插畫待放｜P28</span></div><h3><i>13</i>回到我們手上</h3><p>小禾回到書架前，看見華語、台語、客語、原住民族語的聖經並排。</p><span class="pg">P28　台灣篇</span></article>
+  </div>
+ </div>
+ <footer class="ft"><span>08　作品 11–13 / 13</span><span>2026.12</span></footer>
+</section>
+
+<!-- 15 甘特圖 -->
+<section class="slide" data-sec="3" aria-label="甘特圖">
+ <header class="hd"><b>一本書的長途旅行</b><nav><a href="#p3" data-go="3">緣起</a><a href="#p10" data-go="10">作品</a><a href="#p15" data-go="15" class="on">進度</a></nav></header>
+ <div class="bd">
+  <div>
+   <p class="en">Next Steps</p>
+   <h2 style="margin:.3em 0 .4em">接下來五個月<span class="tag">粗略版，分工統整後再細排</span></h2>
+   <p class="lead">任何延誤超過 2 週，優先保留繪本主體，縮減延伸文創品數量。</p>
+  </div>
+  <div class="map">
+   <div class="gt" role="table" aria-label="2027 年 1 到 5 月進度">
+    <div class="mh" style="border-left:0">階段</div><div class="mh">2027.01</div><div class="mh">2027.02</div><div class="mh">2027.03</div><div class="mh">2027.04</div><div class="mh">2027.05</div>
+    <div class="ph">腳本與分鏡<small>腳本、角色設定定稿，30 頁黑白分鏡</small></div><div style="grid-column:2/3"><span class="bar" style="width:100%">腳本與分鏡</span></div><div style="grid-column:3/-1"></div>
+    <div class="ph">試讀與修正<small>目標讀者與不同宗教背景者試讀</small></div><div></div><div style="grid-column:3/4"><span class="bar" style="width:100%">試讀與修正</span></div><div style="grid-column:4/-1"></div>
+    <div class="ph">正式繪製<small>全書彩色插畫完稿</small></div><div style="grid-column:2/4"></div><div style="grid-column:4/5"><span class="bar" style="width:100%">正式繪製</span></div><div style="grid-column:5/-1"></div>
+    <div class="ph">版面與延伸品<small>版面編排、延伸文創品</small></div><div style="grid-column:2/4"></div><div style="grid-column:4/6"><span class="bar lt" style="width:100%">版面編排與延伸文創品</span></div><div></div>
+    <div class="ph">印刷與策展<small>打樣校色、印製、展板與回饋牆</small></div><div style="grid-column:2/5"></div><div style="grid-column:5/6"><span class="bar" style="width:100%">印刷與策展</span></div><div></div>
+    <div class="ph">展出與結案<small>佈展導覽、蒐集回饋、成果報告</small></div><div style="grid-column:2/6"></div><div style="grid-column:6/7"><span class="bar" style="width:100%">展出與結案</span></div>
+    <div class="ph" style="border:0">里程碑</div><div class="ms"><span style="left:22%">2 月　試讀</span><span style="right:2%">5 月　成果展</span></div>
+   </div>
+  </div>
+ </div>
+ <footer class="ft"><span>09　甘特圖</span><span>2026.12</span></footer>
+</section>
+
+<!-- 16 預期效益 -->
+<section class="slide" data-sec="3" aria-label="預期效益">
+ <header class="hd"><b>一本書的長途旅行</b><nav><a href="#p3" data-go="3">緣起</a><a href="#p10" data-go="10">作品</a><a href="#p15" data-go="15" class="on">進度</a></nav></header>
+ <div class="bd bf">
+  <h2>預期效益<span class="tag">起草，待團隊確認</span></h2>
+  <div class="figs">
+   <div><b>約 30</b><span>頁原創繪本，附時間軸與名詞小辭典</span></div>
+   <div><b>50+</b><span>份成果展有效回饋（簡報既有目標）</span></div>
+   <div><b>1</b><span>份成果報告，整理讀者回饋與修正</span></div>
+  </div>
+  <div class="cols four">
+   <div class="goal"><h3>對讀者</h3><p class="sm">10–15 歲讀者與親子家庭，能用一趟旅程看懂聖經如何被寫下、抄寫、翻譯，再來到台灣。</p></div>
+   <div class="goal"><h3>對教學現場</h3><p class="sm">主日學、宗教與歷史課程多一份來源清楚、區分信仰與史實的參考讀物。</p></div>
+   <div class="goal"><h3>對文化轉譯</h3><p class="sm">示範宗教題材如何以尊重、不說教的方式轉譯成繪本，讓不同信仰背景的讀者都能閱讀。</p></div>
+   <div class="goal"><h3>對團隊</h3><p class="sm">完成繪本、時間軸摺頁、展板與回饋牆，累積從研究、繪製到策展的完整經驗。</p></div>
+  </div>
+ </div>
+ <footer class="ft"><span>10　預期效益</span><span>2026.12</span></footer>
+</section>
+
+<!-- 17 結尾 -->
+<section class="slide" data-sec="3" aria-label="結尾">
+ <header class="hd"><b>一本書的長途旅行</b><nav><a href="#p3" data-go="3">緣起</a><a href="#p10" data-go="10">作品</a><a href="#p15" data-go="15">進度</a></nav></header>
+ <div class="bd end">
+  <p class="en">Thank you</p>
+  <h2>如果你是抄寫員，<br>你想把哪一句話傳下去？</h2>
+  <p class="lead">這也是成果展互動回饋牆的題目。謝謝聆聽，歡迎提問。</p>
+  <div class="mem rule" style="border-color:var(--rule)">
+   <span><b>張家寶</b><span class="sid" aria-hidden="true"></span></span><span><b>林君羿</b><span class="sid" aria-hidden="true"></span></span><span><b>張哲亞</b><span class="sid" aria-hidden="true"></span></span>
+  </div>
+ </div>
+ <footer class="ft"><span>文創四甲　畢業製作成果發表</span><span>2026.12</span></footer>
+</section>
+
+</main>
+
+<div class="ctl" role="group" aria-label="翻頁">
+ <button id="prev" aria-label="上一頁">‹</button>
+ <output id="cur" aria-live="polite">1 / 17</output>
+ <button id="next" aria-label="下一頁">›</button>
+ <button id="fs" aria-label="全螢幕">⛶</button>
+</div>
+
+<script>
+{
+ const d = document.getElementById('deck');
+ const s = [...d.querySelectorAll('.slide')];
+ const n = s.length;
+ const cur = document.getElementById('cur');
+ const prog = document.getElementById('prog');
+ const prev = document.getElementById('prev');
+ const next = document.getElementById('next');
+ const calm = matchMedia('(prefers-reduced-motion: reduce)');
+ let i = 0;
+ const show = () => {
+  cur.textContent = (i + 1) + ' / ' + n;
+  prog.style.width = ((i + 1) / n * 100) + '%';
+  prev.disabled = i === 0;
+  next.disabled = i === n - 1;
+  try { history.replaceState(null, '', '#p' + (i + 1)); } catch (e) {}
+ };
+ const go = (k, smooth = true) => {
+  k = Math.max(0, Math.min(n - 1, k));
+  d.scrollTo({ left: k * d.clientWidth, behavior: smooth && !calm.matches ? 'smooth' : 'auto' });
+  if (!smooth) { i = k; show(); }
+ };
+ d.addEventListener('scroll', () => {
+  const k = Math.round(d.scrollLeft / d.clientWidth);
+  if (k !== i) { i = k; show(); }
+ }, { passive: true });
+ prev.addEventListener('click', () => go(i - 1));
+ next.addEventListener('click', () => go(i + 1));
+ document.getElementById('fs').addEventListener('click', () => {
+  try {
+   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+   else document.documentElement.requestFullscreen().catch(() => {});
+  } catch (e) {}
+ });
+ document.addEventListener('click', e => {
+  const a = e.target.closest('[data-go]');
+  if (!a) return;
+  e.preventDefault();
+  go(+a.dataset.go - 1);
+ });
+ document.addEventListener('keydown', e => {
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  const k = e.key;
+  if (k === 'ArrowRight' || k === 'PageDown' || k === ' ') { e.preventDefault(); go(i + 1); }
+  else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); go(i - 1); }
+  else if (k === 'Home') { e.preventDefault(); go(0); }
+  else if (k === 'End') { e.preventDefault(); go(n - 1); }
+ });
+ let lock = 0;
+ d.addEventListener('wheel', e => {
+  if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+  const sl = s[i];
+  if (sl.scrollHeight > sl.clientHeight + 2) return;
+  e.preventDefault();
+  const now = Date.now();
+  if (now - lock < 700 || Math.abs(e.deltaY) < 8) return;
+  lock = now;
+  go(i + (e.deltaY > 0 ? 1 : -1));
+ }, { passive: false });
+ const ro = new ResizeObserver(() => go(i, false));
+ ro.observe(d);
+ const m = /^#p(\d+)$/.exec(location.hash);
+ go(m ? +m[1] - 1 : 0, false);
+}
+</script>
+</body>
+</html>
