@@ -1,0 +1,953 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>字裡行間的千年｜畢業製作成果發表</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* 黑白為主，羊皮紙淡褐只當點綴（約 5%）。
+   tan #C2A378 只做色塊與網點陰影；在紙白上當文字時改用 tan-ink #7A5B33（5.4:1）；深色頁上 tan 當文字 8.1:1。 */
+:root{
+  --paper:#F2EFE8; --ink:#17160F; --ink2:#66645D; --ink3:#9A9891;
+  --tan:#C2A378; --tan-ink:#7A5B33; --parch:#E9E0CE;
+  --dark:#0E0F0C; --dtext:#ECEAE3; --dtext2:#9C9B96;
+  --serif:"Noto Serif TC", serif;
+  --latin:"Instrument Serif", "Noto Serif TC", serif;
+  --sans:"Noto Sans TC", system-ui, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{overflow:hidden;background:var(--paper);font-family:var(--sans);color:var(--ink);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;line-break:strict}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+ol,ul{list-style:none}
+:focus-visible{outline:3px solid currentColor;outline-offset:6px}
+
+/* ---------- 16:9 stage, scaled to the window ---------- */
+.viewport{position:fixed;inset:0;background:var(--paper);transition:background .5s ease;overflow:hidden}
+body[data-theme=dark] .viewport{background:var(--dark)}
+.stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%) scale(var(--s,.5));transform-origin:center;overflow:hidden}
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:6;opacity:.07;mix-blend-mode:multiply;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+.slide{--bg:var(--paper);--fg:var(--ink);--fg2:var(--ink2);--rule:rgba(23,22,15,.16);--acc:var(--tan-ink);
+  position:absolute;inset:0;background:var(--bg);color:var(--fg);opacity:0;visibility:hidden;
+  transition:opacity .5s ease,visibility 0s linear .5s}
+.slide.dark{--bg:var(--dark);--fg:var(--dtext);--fg2:var(--dtext2);--rule:rgba(236,234,227,.18);--acc:var(--tan)}
+.slide.on{opacity:1;visibility:visible;transition:opacity .5s ease}
+.a{position:absolute}
+.slide.on .rv{animation:rv .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 55ms + 120ms)}
+@keyframes rv{from{opacity:0;transform:translateY(18px)}}
+
+/* page chrome: section label top-left, page number bottom-right, same place on every page */
+.hd-l{position:absolute;left:120px;top:52px;font:500 18px/1 var(--sans);letter-spacing:.14em;color:var(--fg2)}
+.ft-l{position:absolute;left:120px;bottom:50px;font:500 18px/1 var(--sans);letter-spacing:.14em;color:var(--fg2)}
+.pg{position:absolute;right:120px;bottom:46px;font:400 22px/1 var(--latin);letter-spacing:.06em;color:var(--fg2)}
+.pg b{font-weight:400;color:var(--fg)}
+
+/* ---------- type ---------- */
+.en{font:italic 400 38px/1 var(--latin);color:var(--acc)}
+.lab{font:500 18px/1.4 var(--sans);letter-spacing:.14em;color:var(--fg2)}
+.h1{font:900 72px/1.22 var(--serif);letter-spacing:-.02em}
+.h2{font:900 56px/1.25 var(--serif);letter-spacing:-.015em}
+.body{font:400 28px/1.7 var(--sans);letter-spacing:.02em;color:var(--fg2)}
+.cap{font:400 24px/1.6 var(--sans);letter-spacing:.02em;color:var(--fg2)}
+.dim{color:var(--fg2)}
+.draft{display:inline-flex;align-items:center;font:500 18px/1 var(--sans);letter-spacing:.06em;color:var(--acc);
+  border:1.5px dashed currentColor;border-radius:999px;padding:8px 16px;vertical-align:middle;white-space:nowrap}
+body.hide-drafts .draft{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- illustration placeholders: parchment waiting for the drawing ---------- */
+.ph{position:relative;background:var(--parch);overflow:hidden}
+.ph::before{content:"";position:absolute;inset:-40%;transform:rotate(45deg);
+  background:radial-gradient(circle,rgba(23,22,15,.24) 0 1.6px,transparent 2.1px) 0 0/12px 12px;
+  -webkit-mask:linear-gradient(105deg,transparent 42%,#000 92%);mask:linear-gradient(105deg,transparent 42%,#000 92%)}
+.ph::after{content:"";position:absolute;inset:16px;--c:rgba(23,22,15,.42);
+  background:
+    linear-gradient(var(--c),var(--c)) left top/24px 1.5px no-repeat,linear-gradient(var(--c),var(--c)) left top/1.5px 24px no-repeat,
+    linear-gradient(var(--c),var(--c)) right top/24px 1.5px no-repeat,linear-gradient(var(--c),var(--c)) right top/1.5px 24px no-repeat,
+    linear-gradient(var(--c),var(--c)) left bottom/24px 1.5px no-repeat,linear-gradient(var(--c),var(--c)) left bottom/1.5px 24px no-repeat,
+    linear-gradient(var(--c),var(--c)) right bottom/24px 1.5px no-repeat,linear-gradient(var(--c),var(--c)) right bottom/1.5px 24px no-repeat}
+.ph span{position:absolute;left:30px;top:28px;right:30px;z-index:1;font:500 18px/1.5 var(--sans);letter-spacing:.06em;color:#54534C}
+.fc-t{font:700 28px/1.35 var(--serif);margin-top:20px}
+.fc-t b{font:400 32px/1 var(--latin);margin-right:12px}
+.fc-d{font:400 22px/1.6 var(--sans);color:var(--fg2);margin-top:8px;letter-spacing:.02em}
+
+/* ---------- WebGL slot ---------- */
+.gl-slot{position:absolute;z-index:2}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;transition:opacity .28s ease;cursor:crosshair;touch-action:manipulation}
+#gl.off{opacity:0}
+.gl-still{position:absolute;inset:0;width:100%;height:100%}
+
+/* ---------- 01 cover ---------- */
+.cv-1{font:900 128px/1 var(--serif);letter-spacing:-.03em}
+.cv-2{font:900 520px/1 var(--serif);letter-spacing:-.05em;z-index:1}
+.cv-sub{font:700 44px/1.3 var(--serif);letter-spacing:.02em;z-index:3}
+.cv-by{font:500 24px/1.5 var(--sans);letter-spacing:.12em;z-index:3}
+.cv-q{font:500 26px/1.75 var(--serif);text-align:right;z-index:3}
+.cv-q cite{display:block;font:400 18px/1.5 var(--sans);font-style:normal;letter-spacing:.1em;color:var(--fg2);margin-top:8px}
+
+/* ---------- 02 contents ---------- */
+.toc-h{font:900 168px/1 var(--serif);letter-spacing:-.04em}
+.toc{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,auto);grid-auto-flow:column;column-gap:64px}
+.toc button{display:grid;grid-template-columns:96px 1fr;align-items:baseline;width:100%;padding:24px 0 30px;border-top:1px solid var(--rule)}
+.toc .n{font:400 52px/1 var(--latin);color:var(--acc)}
+.toc .t{font:700 36px/1.2 var(--serif)}
+.toc button:hover .t{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:10px}
+
+/* ---------- 03 origin ---------- */
+.rq{border-left:4px solid var(--tan);padding-left:32px}
+.rq p{font:700 36px/1.5 var(--serif);margin-top:12px}
+.issues li{display:grid;grid-template-columns:76px 1fr;padding:28px 0;border-top:1px solid var(--rule)}
+.issues li:last-child{border-bottom:1px solid var(--rule)}
+.issues .n{font:400 44px/1 var(--latin);color:var(--acc)}
+.issues p{font:400 28px/1.6 var(--sans);letter-spacing:.02em}
+
+/* ---------- 04 the book itself ---------- */
+.kw{display:flex;align-items:center}
+.kw li{font:500 24px/1 var(--sans);letter-spacing:.24em;padding:0 22px;border-left:1px solid var(--rule)}
+.kw li:first-child{padding-left:0;border-left:0}
+.kw .lab{letter-spacing:.14em;margin-right:6px}
+
+/* ---------- 05 bookends ---------- */
+.bridge{height:2px;background:repeating-linear-gradient(90deg,var(--ink) 0 6px,transparent 6px 14px)}
+.bridge::before,.bridge::after{content:"";position:absolute;top:-7px;width:16px;height:16px;border-radius:50%;background:var(--ink)}
+.bridge::before{left:-8px}.bridge::after{right:-8px}
+.bridge span{position:absolute;left:50%;top:-20px;transform:translateX(-50%);background:var(--bg);padding:0 20px;font:400 32px/1 var(--latin);color:var(--acc)}
+
+/* ---------- 06 readers ---------- */
+.big-n{font:400 300px/.86 var(--latin);letter-spacing:-.02em}
+.aud div{display:grid;grid-template-columns:132px 1fr;padding:22px 0;border-top:1px solid var(--rule)}
+.aud dt{font:500 20px/1.6 var(--sans);letter-spacing:.1em;color:var(--fg2);padding-top:2px}
+.aud dd{font:400 24px/1.6 var(--sans);letter-spacing:.02em}
+.goals li{display:grid;grid-template-columns:230px 1fr;align-items:baseline;padding:30px 0;border-top:1px solid var(--rule)}
+.goals li:last-child{border-bottom:1px solid var(--rule)}
+.goals b{font:900 40px/1.2 var(--serif)}
+.goals p{font:400 24px/1.6 var(--sans);letter-spacing:.02em;color:var(--fg2)}
+
+/* ---------- 07 SWOT ---------- */
+.swot{display:grid;grid-template-columns:repeat(4,1fr);column-gap:48px}
+.sw-l{font:400 136px/.8 var(--latin)}
+.sw.hollow .sw-l{color:transparent;-webkit-text-stroke:2px var(--fg)}
+.sw-t{font:900 32px/1.2 var(--serif);margin:22px 0 18px}
+.sw li{font:400 24px/1.55 var(--sans);letter-spacing:.02em;padding:14px 0;border-top:1px solid var(--rule)}
+
+/* ---------- 08 ethics ---------- */
+.rules div{display:grid;grid-template-columns:290px 1fr;align-items:baseline;padding:28px 0;border-top:1px solid var(--rule)}
+.rules div:last-child{border-bottom:1px solid var(--rule)}
+.rules dt{font:900 34px/1.3 var(--serif)}
+.rules dd{font:400 26px/1.6 var(--sans);letter-spacing:.02em;color:var(--fg2)}
+
+/* ---------- 09 tiers ---------- */
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);column-gap:64px}
+.tier{border-top:3px solid var(--fg);padding-top:28px}
+.tier.t2{border-top-style:dashed}
+.tier.t3{border-top-style:dotted;border-top-width:4px}
+.tier-n{font:400 120px/.85 var(--latin)}
+.tier h3{font:900 42px/1.25 var(--serif);margin-top:26px}
+.tier.t3 h3,.tier.t3 .tier-n{color:var(--fg2)}
+.tier .draft{margin-top:16px}
+.tier-list{font:400 28px/1.7 var(--sans);letter-spacing:.02em;margin-top:24px}
+.tier-note{font:400 24px/1.6 var(--sans);letter-spacing:.02em;color:var(--fg2);margin-top:22px;padding-top:20px;border-top:1px solid var(--rule)}
+
+/* ---------- 10 textures ---------- */
+.tex{display:grid;grid-template-columns:repeat(4,1fr);column-gap:32px}
+.tx{position:relative;height:150px;overflow:hidden;background:var(--parch)}
+.tx span{position:absolute;left:18px;top:16px;z-index:2;font:500 18px/1.4 var(--sans);letter-spacing:.06em;color:#54534C}
+.tx1::before{content:"";position:absolute;inset:0;opacity:.55;mix-blend-mode:multiply;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='210'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .09' numOctaves='4' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .09 0 0 0 0 .086 0 0 0 0 .06 0 0 0 1.4 -.55'/%3E%3C/filter%3E%3Crect width='400' height='210' filter='url(%23f)'/%3E%3C/svg%3E") center/cover}
+.tx2{background:var(--paper)}
+.tx2::before{content:"";position:absolute;inset:16px;top:46px;border:2px solid var(--ink);outline:1px solid var(--ink);outline-offset:-8px}
+.tx2::after{content:"字";position:absolute;left:36px;top:58px;font:900 64px/1 var(--serif);color:var(--ink)}
+.tx2 i{position:absolute;left:120px;right:40px;top:64px;height:60px;background:repeating-linear-gradient(180deg,rgba(23,22,15,.5) 0 3px,transparent 3px 16px)}
+.tx3{background:var(--paper)}
+.tx3::before{content:"";position:absolute;inset:-60%;transform:rotate(45deg);
+  background:radial-gradient(circle,var(--ink) 0 2.4px,transparent 2.9px) 0 0/10px 10px;
+  -webkit-mask:radial-gradient(circle at 70% 60%,#000 0 10%,transparent 48%);mask:radial-gradient(circle at 70% 60%,#000 0 10%,transparent 48%)}
+.tx4{background:var(--paper)}
+.tx4::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-35deg,rgba(23,22,15,.55) 0 1.5px,transparent 1.5px 9px);
+  -webkit-mask:linear-gradient(200deg,transparent 30%,#000 100%);mask:linear-gradient(200deg,transparent 30%,#000 100%)}
+.tx4::after{content:"";position:absolute;right:40px;top:42px;width:60px;height:60px;border-radius:50%;border:2px solid var(--ink)}
+.tex h3{font:900 36px/1.2 var(--serif);margin-top:22px}
+.tex .scope{font:400 22px/1.5 var(--sans);color:var(--fg2);margin-top:8px}
+.tex dl{margin-top:14px}
+.tex dl div{display:grid;grid-template-columns:52px 1fr;padding:7px 0;border-top:1px solid var(--rule)}
+.tex dt{font:500 18px/1.7 var(--sans);letter-spacing:.08em;color:var(--fg2)}
+.tex dd{font:400 22px/1.55 var(--sans);letter-spacing:.02em}
+
+/* ---------- 11 specs ---------- */
+.stats{display:flex;gap:80px}
+.stat .n{font:400 170px/.82 var(--latin)}
+.stat p{font:700 28px/1.3 var(--serif);margin-top:16px}
+.spec div{display:grid;grid-template-columns:140px 1fr;padding:10px 0;border-top:1px solid var(--rule)}
+.spec dt{font:500 20px/1.7 var(--sans);letter-spacing:.1em;color:var(--fg2)}
+.spec dd{font:400 24px/1.6 var(--sans);letter-spacing:.02em}
+.blank div{display:grid;grid-template-columns:150px 1fr;align-items:end;padding:26px 0 0}
+.blank dt{font:500 22px/1 var(--sans);letter-spacing:.08em}
+.blank dd{height:2px;background:repeating-linear-gradient(90deg,var(--ink3) 0 8px,transparent 8px 14px)}
+
+/* ---------- 12 six chapters ---------- */
+.six li{border-top:1px solid var(--rule)}
+.six li:last-child{border-bottom:1px solid var(--rule)}
+.ch-row{position:relative;display:grid;grid-template-columns:76px 270px 120px 1fr;align-items:baseline;width:100%;padding:20px 0 20px 24px;color:var(--fg2);transition:color .25s}
+.ch-row::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:6px;background:var(--tan);transform:scaleY(0);transition:transform .3s}
+.ch-row .rn{font:400 40px/1 var(--latin)}
+.ch-row .tt{font:900 34px/1.2 var(--serif)}
+.ch-row .pp{font:400 26px/1 var(--latin)}
+.ch-row .dd{font:400 22px/1.55 var(--sans);letter-spacing:.02em}
+.ch-row.cur{color:var(--fg)}
+.ch-row.cur::before{transform:scaleY(1)}
+.six-cap{font:500 22px/1 var(--sans);letter-spacing:.14em;color:var(--acc);text-align:center}
+
+/* ---------- 13–16 chapter pages ---------- */
+.ch-sub{font:500 26px/1.5 var(--sans);letter-spacing:.04em;margin-top:14px}
+.ch-all{font:400 20px/1.6 var(--sans);letter-spacing:.04em;color:var(--fg2);margin-top:8px}
+.gh{font:900 50px/1.25 var(--serif);letter-spacing:-.015em}
+
+/* ---------- 17 gantt ---------- */
+.gantt{display:grid;grid-template-columns:640px repeat(5,1fr)}
+.gantt > *{border-top:1px solid var(--rule)}
+.g-hd{font:400 28px/1 var(--latin);padding:0 0 18px 18px;border-top:0;border-left:1px solid var(--rule)}
+.g-hd.first{font:500 18px/1.6 var(--sans);letter-spacing:.14em;color:var(--fg2);padding-left:0;border-left:0}
+.g-ph{padding:9px 24px 9px 0}
+.g-ph b{display:block;font:900 29px/1.3 var(--serif)}
+.g-ph span{display:block;font:400 22px/1.5 var(--sans);letter-spacing:.02em;color:var(--fg2);margin-top:4px}
+.g-c{border-left:1px solid var(--rule);display:flex;align-items:center;padding:0 10px}
+.g-bar{width:100%;height:48px;background:var(--fg);color:var(--bg);display:flex;align-items:center;justify-content:center;font:500 20px/1 var(--sans);letter-spacing:.08em}
+.g-ms{display:flex;align-items:center;gap:12px;padding:16px 10px;font:500 22px/1.3 var(--sans);letter-spacing:.04em}
+.g-ms::before{content:"";width:18px;height:18px;flex:none;background:var(--tan);outline:1.5px solid var(--fg);transform:rotate(45deg)}
+.g-last{border-bottom:1px solid var(--rule)}
+
+/* ---------- 18 outcomes ---------- */
+.ostats{display:grid;grid-template-columns:repeat(3,1fr);column-gap:64px}
+.ostats .n{font:400 190px/.82 var(--latin)}
+.ostats p{font:400 24px/1.6 var(--sans);letter-spacing:.02em;margin-top:18px}
+.cols4{display:grid;grid-template-columns:repeat(4,1fr);column-gap:40px}
+.cols4 > div{border-top:2px solid var(--fg);padding-top:22px}
+.cols4 .k{font:500 18px/1 var(--sans);letter-spacing:.16em;color:var(--acc)}
+.cols4 h3{font:900 34px/1.3 var(--serif);margin-top:16px}
+.cols4 p{font:400 24px/1.6 var(--sans);letter-spacing:.02em;color:var(--fg2);margin-top:12px}
+
+/* ---------- 19 end ---------- */
+.vq{writing-mode:vertical-rl;font:500 76px/1.55 var(--serif);letter-spacing:.06em}
+.vq em{font-style:normal;font-weight:900;color:var(--acc)}
+.names{font:500 28px/1.5 var(--sans);letter-spacing:.16em;margin-top:30px}
+
+/* ---------- controls (outside the stage) ---------- */
+.ctrl{position:fixed;left:50%;bottom:18px;z-index:20;display:flex;align-items:center;gap:4px;padding:6px;border-radius:999px;
+  background:rgba(23,22,15,.86);color:#ECEAE3;transform:translateX(-50%);opacity:0;transition:opacity .3s}
+body.ui .ctrl,.ctrl:focus-within{opacity:1}
+.ctrl button{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font:400 22px/1 var(--sans)}
+.ctrl button:hover{background:rgba(236,234,227,.16)}
+.ctrl .count{font:400 18px/1 var(--latin);letter-spacing:.06em;padding:0 10px;min-width:84px;text-align:center}
+.ctrl .help{font:400 14px/1 var(--sans);letter-spacing:.06em;color:#B9B7B0;padding:0 12px 0 4px}
+
+@media (prefers-reduced-motion:reduce){
+  .slide,.slide.on,.viewport,#gl{transition:none}
+  .slide.on .rv{animation:none}
+  .ch-row,.ch-row::before{transition:none}
+}
+
+/* ---------- print / PDF: every slide on its own 1920×1080 page ---------- */
+@page{size:1920px 1080px;margin:0}
+body.print{overflow:visible;height:auto}
+body.print .viewport{position:static;display:block}
+body.print .stage{position:relative;left:0;top:0;transform:none;width:1920px;height:auto;overflow:visible}
+body.print .stage::after{display:none}
+body.print .slide{position:relative;width:1920px;height:1080px;opacity:1;visibility:visible;transition:none;break-after:page;overflow:hidden}
+body.print #s-end{break-after:auto}
+body.print .rv{animation:none!important}
+body.print .ctrl,body.print #live{display:none}
+</style>
+<!-- WASM:BEGIN (written by build.py) --><script>window.BOOK_WASM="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";</script><!-- WASM:END -->
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+</head>
+<body data-theme="light">
+<main class="viewport" id="viewport">
+<div class="stage" id="stage">
+
+<!-- 1 封面 -->
+<section class="slide" id="s-cover" data-nochrome>
+  <div class="a lab rv" style="left:120px;top:52px">畢業製作　成果發表</div>
+  <div class="a lab rv" style="right:120px;top:52px">2026.12</div>
+  <div class="a en rv" style="left:124px;top:150px;font-size:42px">Between the Lines</div>
+  <h1><span class="a cv-1 rv" style="left:114px;top:214px">字裡行間的</span><span class="a cv-2 rv" style="left:84px;top:318px">千年</span></h1>
+  <div class="gl-slot" data-shape="book" data-spot="cover" role="img" aria-label="網點印成的一本打開的書，書頁上一行行的字" style="left:850px;top:70px;width:840px;height:840px"></div>
+  <p class="a cv-sub rv" style="left:120px;top:862px">聖經如何走到我們身邊</p>
+  <p class="a cv-by rv" style="left:122px;top:944px">文創四甲　張家寶　林君羿　張哲亞</p>
+  <blockquote class="a cv-q rv" style="right:120px;bottom:60px">草必枯乾，花必凋殘，<br>惟有我們　神的話必永遠立定。<cite>以賽亞書 40:8（和合本）</cite></blockquote>
+</section>
+
+<!-- 2 目錄 -->
+<section class="slide" id="s-toc" data-sec="目錄">
+  <div class="a en rv" style="left:120px;top:150px">Contents</div>
+  <h2 class="a toc-h rv" style="left:110px;top:206px">目錄</h2>
+  <p class="a body rv" style="left:120px;top:440px;width:560px">先交代計畫的緣起、定位與受眾，再說明分析、選材、視覺與製作規格，接著依六個章節展示繪本的代表畫面，最後是時程與預期效益。</p>
+  <ol class="a toc rv" style="left:800px;top:206px;width:1000px">
+    <li><button data-go="s-origin"><span class="n">01</span><span class="t">計畫緣起</span></button></li>
+    <li><button data-go="s-book"><span class="n">02</span><span class="t">主題定位</span></button></li>
+    <li><button data-go="s-readers"><span class="n">03</span><span class="t">預期受眾</span></button></li>
+    <li><button data-go="s-swot"><span class="n">04</span><span class="t">SWOT 分析</span></button></li>
+    <li><button data-go="s-ethics"><span class="n">05</span><span class="t">選材與倫理</span></button></li>
+    <li><button data-go="s-tex"><span class="n">06</span><span class="t">視覺系統</span></button></li>
+    <li><button data-go="s-spec"><span class="n">07</span><span class="t">製作規格</span></button></li>
+    <li><button data-go="s-six"><span class="n">08</span><span class="t">故事六章</span></button></li>
+    <li><button data-go="s-gantt"><span class="n">09</span><span class="t">甘特圖</span></button></li>
+    <li><button data-go="s-out"><span class="n">10</span><span class="t">預期效益</span></button></li>
+  </ol>
+</section>
+
+<!-- 3 計畫緣起 -->
+<section class="slide" id="s-origin" data-sec="01　計畫緣起">
+  <div class="a en rv" style="left:120px;top:150px">Origin</div>
+  <h2 class="a h1 rv" style="left:116px;top:204px">今天隨手可得的一本書，<br>其實走過了很長的一段路。</h2>
+  <p class="a body rv" style="left:120px;top:432px;width:800px">從口耳相傳的故事、羊皮卷上的文字、修士一字一字的抄寫，到印刷術普及、被翻譯成各種語言，最後才成為我們手中的中文聖經。然而多數人對聖經的印象，停留在「宗教書」或零散的故事。</p>
+  <div class="a rq rv" style="left:120px;top:712px;width:840px">
+    <div class="lab">研究問題</div>
+    <p>如何在繪本中清楚區分「信仰上的說法」與「歷史上的考證」，同時尊重信徒的信仰？</p>
+  </div>
+  <div class="a rv" style="left:1100px;top:212px;width:700px">
+    <div class="lab" style="margin-bottom:18px">問題意識</div>
+    <ol class="issues">
+      <li><span class="n">01</span><p>多數人熟悉聖經裡的故事，卻不清楚聖經本身如何形成。</p></li>
+      <li><span class="n">02</span><p>網路資料混合信仰見證與歷史考據，年代與數字時有出入。</p></li>
+      <li><span class="n">03</span><p>不同教派的書卷數不同：基督新教 66 卷、天主教 73 卷。</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 4 主題定位 -->
+<section class="slide" id="s-book" data-sec="02　主題定位">
+  <div class="a en rv" style="left:120px;top:150px">The Book Itself</div>
+  <h2 class="a h1 rv" style="left:116px;top:204px"><span class="dim">不是把聖經裡的故事再講一次，</span><br>而是講「這本書本身」的故事。</h2>
+  <div class="gl-slot" data-shape="codex" data-spot="book" role="img" aria-label="網點印成的一本抄本" style="left:1110px;top:250px;width:780px;height:780px"></div>
+  <div class="a rv" style="left:120px;top:462px;width:900px">
+    <div class="lab">為什麼是「字裡行間的千年」</div>
+    <p class="body" style="margin-top:14px">把聖經的形成與流傳看成一段跨越千年的故事：從口傳的故事與古老書卷出發，經過翻譯者、修道院、印刷機與傳教士，來到中文世界；1947 年重新被發現的死海古卷，則讓人看見文字如何被保存下來。關注的是這本書如何被傳下來，而不是判定哪一種信仰更好。</p>
+  </div>
+  <ul class="a kw rv" style="left:120px;top:880px"><li class="lab">關鍵字</li><li>書卷</li><li>傳承</li><li>抄寫</li><li>翻譯</li><li>印刷</li><li>古卷</li><li>文化轉譯</li><li>繪本</li><li>尊重</li></ul>
+</section>
+
+<!-- 5 首尾呼應 -->
+<section class="slide" id="s-ends" data-sec="02　主題定位">
+  <div class="a en rv" style="left:120px;top:150px">Bookends</div>
+  <div class="a lab rv" style="left:120px;top:212px">首尾呼應</div>
+  <h2 class="a h1 rv" style="left:116px;top:252px">從一本古書，<br>到一個孩子手上</h2>
+  <p class="a body rv" style="left:120px;top:482px;width:500px">全書沒有固定主角，以聖經本身的旅程串起六章。封面打開的古書，和最後一頁在窗邊讀聖經的孩子彼此呼應。</p>
+  <figure class="a rv" style="left:700px;top:252px;width:520px">
+    <div class="ph" style="height:390px"><span>插畫待放｜P.1 書頁延伸成穿越時光的道路</span></div>
+    <figcaption class="fc-t"><b>P.1</b>古老的書</figcaption>
+  </figure>
+  <figure class="a rv" style="left:1280px;top:252px;width:520px">
+    <div class="ph" style="height:390px"><span>插畫待放｜P.24</span></div>
+    <figcaption class="fc-t"><b>P.24</b>窗邊的孩子</figcaption>
+  </figure>
+  <div class="a bridge rv" style="left:708px;top:800px;width:1084px"><span>24 頁</span></div>
+</section>
+
+<!-- 6 預期受眾 -->
+<section class="slide" id="s-readers" data-sec="03　預期受眾">
+  <div class="a en rv" style="left:120px;top:150px">Readers</div>
+  <div class="a lab rv" style="left:120px;top:212px">主要受眾</div>
+  <div class="a big-n rv" style="left:104px;top:250px">10–15</div>
+  <p class="a rv" style="left:120px;top:530px;font:500 44px/1.45 var(--serif)">歲的兒童與青少年，<br>以及親子共讀的家庭。</p>
+  <dl class="a aud rv" style="left:120px;top:724px;width:820px">
+    <div><dt>次要受眾</dt><dd>主日學老師、宗教教育與歷史教師、文化工作者，重視資料正確、來源標示與教學可用性。</dd></div>
+    <div><dt>延伸受眾</dt><dd>無特定信仰或不同信仰背景、對聖經好奇的成人，需要不說教、不要求表態的閱讀方式。</dd></div>
+  </dl>
+  <div class="a rv" style="left:1100px;top:212px;width:700px">
+    <div class="lab" style="margin-bottom:18px">讀者體驗目標</div>
+    <ol class="goals">
+      <li><b>看得懂</b><p>每頁一個畫面、一句圖文，標示地點與年代；書末附時間軸與名詞小辭典。</p></li>
+      <li><b>讀得下去</b><p>以一本書的旅程串起史實，讓知識藏在故事裡。</p></li>
+      <li><b>能表達</b><p>在回饋牆寫下想傳下去的一句話。</p></li>
+      <li><b>不強迫</b><p>不要求讀者信仰、祈禱或表明宗教立場。</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 7 SWOT -->
+<section class="slide" id="s-swot" data-sec="04　SWOT 分析">
+  <div class="a en rv" style="left:120px;top:150px">SWOT</div>
+  <h2 class="a h2 rv" style="left:116px;top:200px">SWOT 分析　<span class="draft">起草，待團隊確認</span></h2>
+  <div class="a swot rv" style="left:120px;top:340px;width:1680px">
+    <div class="sw"><div class="sw-l">S</div><div class="sw-t">優勢</div><ul>
+      <li>題材少見：講「這本書本身」的歷史，不重述聖經故事。</li>
+      <li>三級選材與敘事倫理準則，內容來源可追溯。</li>
+      <li>四種質感對應不同時代，畫面一眼就能分辨。</li>
+      <li>六章脈絡清楚，封面的古書與結尾讀書的孩子首尾呼應。</li></ul></div>
+    <div class="sw hollow"><div class="sw-l">W</div><div class="sw-t">劣勢</div><ul>
+      <li>宗教題材容易被誤認為宣教讀物。</li>
+      <li>部分年代與說法仍在查證，資料工作量大。</li>
+      <li>24 頁、四種媒材，繪製時程緊。</li></ul></div>
+    <div class="sw"><div class="sw-l">O</div><div class="sw-t">機會</div><ul>
+      <li>兒童聖經繪本多講故事、少談歷史，市場有空缺。</li>
+      <li>親子共讀與歷史、宗教課程需要可用的教材。</li>
+      <li>馬禮遜譯本與和合本的故事，是華人讀者熟悉的切入點。</li>
+      <li>成果展回饋牆能直接蒐集讀者意見。</li></ul></div>
+    <div class="sw hollow"><div class="sw-l">T</div><div class="sw-t">威脅</div><ul>
+      <li>不同信仰背景的讀者對內容的敏感度不同。</li>
+      <li>網路說法分歧，內容正確性容易受到質疑。</li>
+      <li>印刷打樣與展覽籌備的成本與時間壓力。</li></ul></div>
+  </div>
+</section>
+
+<!-- 8 選材與倫理：準則 -->
+<section class="slide" id="s-ethics" data-sec="05　選材與倫理">
+  <div class="a en rv" style="left:120px;top:150px">Ethics</div>
+  <h2 class="a h1 rv" style="left:116px;top:204px">說得好懂，<br>也要說得負責。</h2>
+  <p class="a body rv" style="left:120px;top:432px;width:620px">參考資料中有些說法彼此出入。我們把素材分成三級，不確定的內容寧可標示「據說」，也不簡化成定論。</p>
+  <div class="a rv" style="left:900px;top:212px;width:900px">
+    <div class="lab" style="margin-bottom:18px">敘事倫理準則</div>
+    <dl class="rules">
+      <div><dt>來源可追溯</dt><dd>每個年代、人物與事件都標示出處。</dd></div>
+      <div><dt>區分信仰與史實</dt><dd>以「基督徒相信」「傳統上認為」呈現信仰說法。</dd></div>
+      <div><dt>不混淆傳統</dt><dd>標示天主教、東正教與基督新教的差異。</dd></div>
+      <div><dt>不貶低他者</dt><dd>不以醜化其他宗教或民族推進情節。</dd></div>
+      <div><dt>邀請檢視</dt><dd>定稿前請至少 2 位不同宗教背景者閱讀。</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- 9 選材與倫理：三級 -->
+<section class="slide" id="s-tiers" data-sec="05　選材與倫理">
+  <div class="a en rv" style="left:120px;top:150px">Three Tiers</div>
+  <h2 class="a h2 rv" style="left:116px;top:200px">把素材分成三級。</h2>
+  <div class="a tiers rv" style="left:120px;top:330px;width:1680px">
+    <div class="tier t1"><div class="tier-n">01</div><h3>可優先採用</h3><span class="draft">依新故事調整</span>
+      <p class="tier-list">耶柔米的拉丁文譯本、修道院手抄、古騰堡印刷、路德德文聖經、馬禮遜中文譯本、官話和合本、死海古卷</p>
+      <p class="tier-note">歷史上較有共識，作為故事主線，仍標示年代與來源。</p></div>
+    <div class="tier t2"><div class="tier-n">02</div><h3>需查證後使用</h3><span class="draft">依新故事調整</span>
+      <p class="tier-list">舊約與新約形成的過程與年代、死海古卷的內容與年代、各譯本出版的年代數字</p>
+      <p class="tier-note">比對學術資料後修正，或改以「傳統上認為」「據說」呈現。</p></div>
+    <div class="tier t3"><div class="tier-n">03</div><h3>不放入繪本</h3>
+      <p class="tier-list" style="margin-top:84px">預言應驗的論證、猶太民族苦難史與復國、以考古「證明」聖經的論述</p>
+      <p class="tier-note">涉及信仰詮釋與現代政治；如需提及，改於延伸資料客觀說明。</p></div>
+  </div>
+</section>
+
+<!-- 10 視覺系統 -->
+<section class="slide" id="s-tex" data-sec="06　視覺系統">
+  <div class="a en rv" style="left:120px;top:150px">Textures</div>
+  <h2 class="a h2 rv" style="left:116px;top:200px">四種質感，貫穿六個章節</h2>
+  <div class="a rv" style="left:120px;top:286px"><span class="draft">章節對應為建議，待團隊確認</span></div>
+  <p class="a cap rv" style="left:1100px;top:204px;width:700px">沿用四種色彩與媒材，依時代對應到六個章節，讓讀者從畫面的質地感受時代的變化。服飾與器物參考考古資料，避免異國情調式的刻板描繪。</p>
+  <div class="a tex rv" style="left:120px;top:372px;width:1680px">
+    <div><div class="tx tx1"><span>代表畫面／色票試作</span></div>
+      <h3>古卷質感</h3><p class="scope">口傳、書卷與山洞</p>
+      <dl><div><dt>章節</dt><dd>第一章、第五章</dd></div><div><dt>色彩</dt><dd>沙黃・陶土橘・羊皮米白・洞穴赭色</dd></div><div><dt>媒材</dt><dd>水彩＋紙紋肌理，莎草紙與羊皮質感</dd></div><div><dt>造型</dt><dd>書卷、羽毛筆、油燈、陶罐、山洞</dd></div></dl></div>
+    <div><div class="tx tx2"><span>代表畫面／色票試作</span><i></i></div>
+      <h3>手抄本質感</h3><p class="scope">翻譯與修道院</p>
+      <dl><div><dt>章節</dt><dd>第二章 P.7–10</dd></div><div><dt>色彩</dt><dd>深藍・羊皮米白・暗紅・金色點綴</dd></div><div><dt>媒材</dt><dd>水彩＋金色描線、裝飾邊框</dd></div><div><dt>造型</dt><dd>拱窗、書架、厚重抄本、裝飾首字母</dd></div></dl></div>
+    <div><div class="tx tx3"><span>代表畫面／色票試作</span></div>
+      <h3>印刷質感</h3><p class="scope">印刷與傳播</p>
+      <dl><div><dt>章節</dt><dd>P.11、第三章</dd></div><div><dt>色彩</dt><dd>墨黑・鐵灰・紙白</dd></div><div><dt>媒材</dt><dd>版畫感筆觸、活字與網點紋理</dd></div><div><dt>造型</dt><dd>印刷機、活字、世界地圖、帆船</dd></div></dl></div>
+    <div><div class="tx tx4"><span>代表畫面／色票試作</span></div>
+      <h3>今日質感</h3><p class="scope">中文世界與今天</p>
+      <dl><div><dt>章節</dt><dd>第四章、第六章</dd></div><div><dt>色彩</dt><dd>明亮暖色・木色・天空藍</dd></div><div><dt>媒材</dt><dd>數位插畫＋手繪肌理</dd></div><div><dt>造型</dt><dd>中文手稿、和合本、窗邊陽光、今天的讀者</dd></div></dl></div>
+  </div>
+</section>
+
+<!-- 11 製作規格 -->
+<section class="slide" id="s-spec" data-sec="07　製作規格">
+  <div class="a en rv" style="left:120px;top:150px">Specs</div>
+  <h2 class="a h2 rv" style="left:116px;top:200px">製作規格　<span class="draft">部分起草，空格待填</span></h2>
+  <div class="a stats rv" style="left:120px;top:316px">
+    <div class="stat"><div class="n">24</div><p>頁原創繪本</p></div>
+    <div class="stat"><div class="n">6</div><p>個章節</p></div>
+    <div class="stat"><div class="n">4</div><p>種媒材質感</p></div>
+  </div>
+  <dl class="a spec rv" style="left:120px;top:560px;width:1080px">
+    <div><dt>形式</dt><dd>原創繪本，每頁一個畫面、一句圖文，畫面為主、文字為輔。</dd></div>
+    <div><dt>章節</dt><dd>故事的起點、文字的傳承、走向世界、來到中文世界、古卷的秘密、故事的延續。</dd></div>
+    <div><dt>媒材</dt><dd>水彩＋紙紋肌理／水彩＋金色描線／版畫感筆觸與網點／數位插畫＋手繪肌理。</dd></div>
+    <div><dt>分鏡</dt><dd>全書黑白分鏡，試讀後再進入彩色完稿。</dd></div>
+    <div><dt>書末附錄</dt><dd>時間軸、名詞小辭典。</dd></div>
+    <div><dt>延伸製作</dt><dd>時間軸摺頁、展板、互動回饋牆、延伸文創品。</dd></div>
+  </dl>
+  <div class="a rv" style="left:1300px;top:330px;width:500px">
+    <div class="lab">印刷規格　<span class="draft">待團隊決定</span></div>
+    <dl class="blank" style="margin-top:12px">
+      <div><dt>開本尺寸</dt><dd><span class="sr">待填</span></dd></div>
+      <div><dt>內頁紙材</dt><dd><span class="sr">待填</span></dd></div>
+      <div><dt>封面紙材</dt><dd><span class="sr">待填</span></dd></div>
+      <div><dt>裝訂方式</dt><dd><span class="sr">待填</span></dd></div>
+      <div><dt>印刷方式</dt><dd><span class="sr">待填</span></dd></div>
+      <div><dt>印量</dt><dd><span class="sr">待填</span></dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- 12 故事六章 -->
+<section class="slide" id="s-six" data-sec="08　故事六章">
+  <div class="a en rv" style="left:120px;top:150px">Six Chapters</div>
+  <h2 class="a h1 rv" style="left:116px;top:200px">二十四頁，六個章節。</h2>
+  <p class="a cap rv" style="left:120px;top:310px;width:1040px">從圍坐聽故事的古代人，到窗邊讀聖經的孩子。點選任一章可跳到代表畫面。</p>
+  <ol class="a six rv" style="left:120px;top:396px;width:1060px">
+    <li><button class="ch-row cur" data-go="s-ch1" data-shape="scroll" data-obj="I　書卷"><span class="rn">I</span><span class="tt">故事的起點</span><span class="pp">P.1–6</span><span class="dd">口傳、書卷，舊約與新約逐漸形成</span></button></li>
+    <li><button class="ch-row" data-go="s-ch2" data-shape="codex" data-obj="II　抄本"><span class="rn">II</span><span class="tt">文字的傳承</span><span class="pp">P.7–11</span><span class="dd">翻譯、耶柔米的拉丁文聖經、手抄，到 15 世紀古騰堡印刷</span></button></li>
+    <li><button class="ch-row" data-go="s-ch34" data-shape="globe" data-obj="III　世界"><span class="rn">III</span><span class="tt">走向世界</span><span class="pp">P.12–17</span><span class="dd">更多副本、日常語言的譯本、路德德文聖經、傳教士的船</span></button></li>
+    <li><button class="ch-row" data-go="s-ch34" data-shape="stack" data-obj="IV　印好的書頁"><span class="rn">IV</span><span class="tt">來到中文世界</span><span class="pp">P.18–19</span><span class="dd">1807 馬禮遜來華、1823 完整中文譯本、1919 和合本</span></button></li>
+    <li><button class="ch-row" data-go="s-ch56" data-shape="jar" data-obj="V　陶罐"><span class="rn">V</span><span class="tt">古卷的秘密</span><span class="pp">P.20–23</span><span class="dd">1947 年死海附近山洞中發現古卷，學者比對研究</span></button></li>
+    <li><button class="ch-row" data-go="s-ch56" data-shape="book" data-obj="VI　打開的書"><span class="rn">VI</span><span class="tt">故事的延續</span><span class="pp">P.24</span><span class="dd">千年的故事，來到我們手中</span></button></li>
+  </ol>
+  <div class="gl-slot" data-shape="scroll" data-spot="six" role="img" aria-label="網點印成的章節物件，隨章節變成書卷、抄本、地球、書頁、陶罐與打開的書" style="left:1200px;top:250px;width:680px;height:680px"></div>
+  <div class="a six-cap" id="six-cap" aria-live="polite" style="left:1200px;width:680px;top:930px">I　書卷</div>
+</section>
+
+<!-- 13 第一章 -->
+<section class="slide" id="s-ch1" data-sec="08　故事六章">
+  <div class="a rv" style="left:120px;top:136px;width:1400px">
+    <h2 class="h2">第一章｜故事的起點</h2>
+    <p class="ch-sub">P.1–6　從人們記錄信仰，到舊約與新約逐漸形成</p>
+    <p class="ch-all">全章　P.1 封面・P.2 故事的開始・P.3 留下文字・P.4 舊約的形成・P.5 耶穌的故事・P.6 新約的形成</p>
+  </div>
+  <div class="gl-slot" data-shape="scroll" data-spot="chap" role="img" aria-label="第一章的物件：網點書卷" style="left:1610px;top:96px;width:200px;height:200px"></div>
+  <figure class="a rv" style="left:120px;top:352px;width:800px"><div class="ph" style="height:600px"><span>插畫待放｜P.1</span></div></figure>
+  <div class="a rv" style="left:980px;top:352px;width:820px">
+    <p class="fc-t" style="margin-top:0"><b>P.1</b>封面</p>
+    <p class="fc-d" style="font-size:24px">一本古老的書在畫面中央打開，書頁延伸成一條穿越時光的道路。</p>
+  </div>
+  <figure class="a rv" style="left:980px;top:510px;width:252px"><div class="ph" style="height:189px"><span>插畫待放｜P.4</span></div>
+    <figcaption><p class="fc-t" style="font-size:24px"><b style="font-size:28px">P.4</b>舊約的形成</p><p class="fc-d">不同年代的書卷從四周飛來，逐漸排列成一本古老的書。</p></figcaption></figure>
+  <figure class="a rv" style="left:1264px;top:510px;width:252px"><div class="ph" style="height:189px"><span>插畫待放｜P.5</span></div>
+    <figcaption><p class="fc-t" style="font-size:24px"><b style="font-size:28px">P.5</b>耶穌的故事</p><p class="fc-d">耶穌坐在山坡上向門徒和人群講述，大家專心聆聽。</p></figcaption></figure>
+  <figure class="a rv" style="left:1548px;top:510px;width:252px"><div class="ph" style="height:189px"><span>插畫待放｜P.6</span></div>
+    <figcaption><p class="fc-t" style="font-size:24px"><b style="font-size:28px">P.6</b>新約的形成</p><p class="fc-d">不同人物在不同地方寫信、記錄，最後多份書卷匯集在一起。</p></figcaption></figure>
+</section>
+
+<!-- 14 第二章 -->
+<section class="slide" id="s-ch2" data-sec="08　故事六章">
+  <div class="a rv" style="left:120px;top:136px;width:1400px">
+    <h2 class="h2">第二章｜文字的傳承</h2>
+    <p class="ch-sub">P.7–11　從不同語言的翻譯，到古代經卷的保存</p>
+    <p class="ch-all">全章　P.7 翻譯的開始・P.8 拉丁文聖經・P.9 傳承的經典・P.10 手抄的時代・P.11 印刷術的出現</p>
+  </div>
+  <div class="gl-slot" data-shape="codex" data-spot="chap" role="img" aria-label="第二章的物件：網點抄本" style="left:1610px;top:96px;width:200px;height:200px"></div>
+  <figure class="a rv" style="left:120px;top:352px;width:536px"><div class="ph" style="height:402px"><span>插畫待放｜P.8</span></div>
+    <figcaption><p class="fc-t"><b>P.8</b>拉丁文聖經</p><p class="fc-d" style="font-size:24px">耶柔米坐在書桌前，身旁放著不同語言的經卷。</p></figcaption></figure>
+  <figure class="a rv" style="left:692px;top:352px;width:536px"><div class="ph" style="height:402px"><span>插畫待放｜P.10</span></div>
+    <figcaption><p class="fc-t"><b>P.10</b>手抄的時代</p><p class="fc-d" style="font-size:24px">修士在安靜的房間裡，用羽毛筆仔細抄寫經文。</p></figcaption></figure>
+  <figure class="a rv" style="left:1264px;top:352px;width:536px"><div class="ph" style="height:402px"><span>插畫待放｜P.11</span></div>
+    <figcaption><p class="fc-t"><b>P.11</b>印刷術的出現</p><p class="fc-d" style="font-size:24px">15 世紀，古騰堡的印刷機運作，一頁一頁的手抄文字變成一疊印好的書頁。</p></figcaption></figure>
+</section>
+
+<!-- 15 第三、四章 -->
+<section class="slide" id="s-ch34" data-sec="08　故事六章">
+  <div class="a rv" style="left:120px;top:136px;width:836px">
+    <h2 class="gh">第三章｜走向世界</h2>
+    <p class="ch-sub" style="font-size:24px">P.12–17</p>
+    <p class="ch-all">P.12 更多的書本・P.13 自己的語言・P.14 德文聖經・P.15 走向更多地方・P.16 不同的讀者・P.17 繼續前往遠方</p>
+  </div>
+  <div class="a rv" style="left:996px;top:136px;width:580px">
+    <h2 class="gh">第四章｜來到中文世界</h2>
+    <p class="ch-sub" style="font-size:24px">P.18–19</p>
+    <p class="ch-all">P.18 中文聖經的旅程・P.19 熟悉的中文聖經</p>
+  </div>
+  <div class="gl-slot" data-shape="globe" data-spot="chap" role="img" aria-label="第三章的物件：網點地球" style="left:1610px;top:96px;width:200px;height:200px"></div>
+  <figure class="a rv" style="left:120px;top:384px;width:388px"><div class="ph" style="height:291px"><span>插畫待放｜P.14</span></div>
+    <figcaption><p class="fc-t" style="font-size:26px"><b>P.14</b>德文聖經</p><p class="fc-d">馬丁路德坐在書桌前翻譯，桌上堆滿手稿。</p></figcaption></figure>
+  <figure class="a rv" style="left:536px;top:384px;width:388px"><div class="ph" style="height:291px"><span>插畫待放｜P.17</span></div>
+    <figcaption><p class="fc-t" style="font-size:26px"><b>P.17</b>繼續前往遠方</p><p class="fc-d">一艘載著書本的船航向遠方，海面延伸至下一頁的中國地圖。</p></figcaption></figure>
+  <div class="a" style="left:960px;top:384px;width:1px;height:560px;background:var(--rule)"></div>
+  <figure class="a rv" style="left:996px;top:384px;width:388px"><div class="ph" style="height:291px"><span>插畫待放｜P.18</span></div>
+    <figcaption><p class="fc-t" style="font-size:26px"><b>P.18</b>中文聖經的旅程</p><p class="fc-d">1807 年來到中國的馬禮遜在書桌前翻譯，完整中文譯本於 1823 年出版。</p></figcaption></figure>
+  <figure class="a rv" style="left:1412px;top:384px;width:388px"><div class="ph" style="height:291px"><span>插畫待放｜P.19</span></div>
+    <figcaption><p class="fc-t" style="font-size:26px"><b>P.19</b>熟悉的中文聖經</p><p class="fc-d">1919 年的官話和合譯本緩緩打開，漢字從書頁中浮現。</p></figcaption></figure>
+</section>
+
+<!-- 16 第五、六章 -->
+<section class="slide" id="s-ch56" data-sec="08　故事六章">
+  <div class="a rv" style="left:120px;top:136px;width:1030px">
+    <h2 class="gh">第五章｜古卷的秘密</h2>
+    <p class="ch-sub" style="font-size:24px">P.20–23</p>
+    <p class="ch-all">P.20 沉睡的古卷・P.21 重新被發現・P.22 不只有聖經・P.23 古卷帶來的線索</p>
+  </div>
+  <div class="a rv" style="left:1240px;top:136px;width:360px">
+    <h2 class="gh">第六章｜<br>故事的延續</h2>
+  </div>
+  <div class="gl-slot" data-shape="jar" data-spot="chap" role="img" aria-label="第五章的物件：網點陶罐" style="left:1610px;top:96px;width:200px;height:200px"></div>
+  <figure class="a rv" style="left:120px;top:384px;width:321px"><div class="ph" style="height:241px"><span>插畫待放｜P.21</span></div>
+    <figcaption><p class="fc-t" style="font-size:26px"><b>P.21</b>重新被發現</p><p class="fc-d">1947 年，牧羊人走進死海附近的山洞，發現陶罐中的古卷。</p></figcaption></figure>
+  <figure class="a rv" style="left:469px;top:384px;width:321px"><div class="ph" style="height:241px"><span>插畫待放｜P.22</span></div>
+    <figcaption><p class="fc-t" style="font-size:26px"><b>P.22</b>不只有聖經</p><p class="fc-d">桌面上排列著經文卷軸、規範手稿和其他文字紀錄。</p></figcaption></figure>
+  <figure class="a rv" style="left:818px;top:384px;width:321px"><div class="ph" style="height:241px"><span>插畫待放｜P.23</span></div>
+    <figcaption><p class="fc-t" style="font-size:26px"><b>P.23</b>古卷帶來的線索</p><p class="fc-d">學者用放大鏡仔細比對兩份不同年代的經卷。</p></figcaption></figure>
+  <div class="a" style="left:1190px;top:384px;width:1px;height:560px;background:var(--rule)"></div>
+  <figure class="a rv" style="left:1240px;top:384px;width:560px"><div class="ph" style="height:420px"><span>插畫待放｜P.24</span></div>
+    <figcaption><p class="fc-t" style="font-size:26px"><b>P.24</b>故事還在繼續</p><p class="fc-d">一位孩子坐在窗邊閱讀聖經，陽光落在書頁上，呼應封面的古老書本。</p></figcaption></figure>
+</section>
+
+<!-- 17 甘特圖 -->
+<section class="slide" id="s-gantt" data-sec="09　甘特圖">
+  <div class="a en rv" style="left:120px;top:150px">Next Steps</div>
+  <h2 class="a h1 rv" style="left:116px;top:200px">接下來五個月</h2>
+  <p class="a cap rv" style="left:120px;top:304px">依企劃書 9.2　<span class="draft">分工統整後再細排</span></p>
+  <p class="a cap rv" style="left:1180px;top:214px;width:620px">任何延誤超過 2 週，優先保留繪本主體，縮減延伸文創品數量。</p>
+  <div class="a gantt rv" role="table" aria-label="五個月時程" style="left:120px;top:372px;width:1680px">
+    <div class="g-hd first" role="columnheader">階段</div><div class="g-hd" role="columnheader">2027.01</div><div class="g-hd" role="columnheader">2027.02</div><div class="g-hd" role="columnheader">2027.03</div><div class="g-hd" role="columnheader">2027.04</div><div class="g-hd" role="columnheader">2027.05</div>
+    <div class="g-ph"><b>腳本與分鏡</b><span>腳本定稿，完成全書黑白分鏡</span></div><div class="g-c"><div class="g-bar">腳本與分鏡</div></div><div class="g-c"></div><div class="g-c"></div><div class="g-c"></div><div class="g-c"></div>
+    <div class="g-ph"><b>試讀與修正</b><span>邀請目標讀者與不同宗教背景的審閱者試讀分鏡</span></div><div class="g-c"></div><div class="g-c"><div class="g-bar">試讀與修正</div></div><div class="g-c"></div><div class="g-c"></div><div class="g-c"></div>
+    <div class="g-ph"><b>正式繪製</b><span>全書彩色插畫完稿，同步版面編排與延伸文創品</span></div><div class="g-c"></div><div class="g-c"></div><div class="g-c"><div class="g-bar">正式繪製</div></div><div class="g-c"></div><div class="g-c"></div>
+    <div class="g-ph"><b>印刷與策展</b><span>打樣校色、印製繪本與周邊、製作展板與回饋牆</span></div><div class="g-c"></div><div class="g-c"></div><div class="g-c"></div><div class="g-c"><div class="g-bar">印刷與策展</div></div><div class="g-c"></div>
+    <div class="g-ph"><b>展出與結案</b><span>佈展導覽，蒐集至少 50 份有效回饋，完成成果報告</span></div><div class="g-c"></div><div class="g-c"></div><div class="g-c"></div><div class="g-c"></div><div class="g-c"><div class="g-bar">展出與結案</div></div>
+    <div class="g-ph g-last" style="padding:16px 0"><span class="lab" style="margin:0">里程碑</span></div><div class="g-c g-last"></div><div class="g-c g-last"><div class="g-ms">2 月　試讀</div></div><div class="g-c g-last"></div><div class="g-c g-last"></div><div class="g-c g-last"><div class="g-ms">5 月　成果展</div></div>
+  </div>
+</section>
+
+<!-- 18 預期效益 -->
+<section class="slide" id="s-out" data-sec="10　預期效益">
+  <div class="a en rv" style="left:120px;top:150px">Outcomes</div>
+  <h2 class="a h1 rv" style="left:116px;top:200px">預期效益　<span class="draft">起草，待團隊確認</span></h2>
+  <div class="a ostats rv" style="left:120px;top:356px;width:1680px">
+    <div><div class="n">24</div><p>頁原創繪本，附時間軸與名詞小辭典</p></div>
+    <div><div class="n">50+</div><p>份成果展有效回饋　<span class="draft" style="font-size:18px;padding:6px 12px">簡報既有目標</span></p></div>
+    <div><div class="n">1</div><p>份成果報告，整理讀者回饋與修正</p></div>
+  </div>
+  <div class="a cols4 rv" style="left:120px;top:660px;width:1680px">
+    <div><div class="k">01</div><h3>對讀者</h3><p>10–15 歲讀者與親子家庭，能跟著六個章節看懂聖經如何被寫下、翻譯、抄寫與印刷，再來到中文讀者手中。</p></div>
+    <div><div class="k">02</div><h3>對教學現場</h3><p>主日學、宗教與歷史課程多一份來源清楚、區分信仰與史實的參考讀物。</p></div>
+    <div><div class="k">03</div><h3>對文化轉譯</h3><p>示範宗教題材如何以尊重、不說教的方式轉譯成繪本，讓不同信仰背景的讀者都能閱讀。</p></div>
+    <div><div class="k">04</div><h3>對團隊</h3><p>完成繪本、時間軸摺頁、展板與回饋牆，累積從研究、繪製到策展的完整經驗。</p></div>
+  </div>
+</section>
+
+<!-- 19 結尾 -->
+<section class="slide dark" id="s-end" data-nochrome>
+  <div class="a lab rv" style="left:120px;top:52px">最後，留一個問題給大家</div>
+  <div class="gl-slot" data-shape="book" data-spot="end" role="img" aria-label="網點印成的一本打開的書" style="left:400px;top:110px;width:820px;height:820px"></div>
+  <h2 class="a vq rv" style="right:110px;top:110px">如果你是抄寫員，<br>你想把哪一句話<em>傳下去</em>？</h2>
+  <div class="a rv" style="left:120px;top:640px;width:460px">
+    <div class="en" style="font-size:72px">Thank you</div>
+    <p class="cap" style="margin-top:22px">這也是成果展互動回饋牆的題目。<br>謝謝聆聽，歡迎提問。</p>
+    <p class="names">張家寶　林君羿　張哲亞</p>
+  </div>
+  <div class="a lab" style="left:120px;bottom:50px">文創四甲　畢業製作成果發表　2026.12</div>
+</section>
+
+</div>
+</main>
+
+<nav class="ctrl" aria-label="簡報控制">
+  <button id="prev" aria-label="上一頁">‹</button>
+  <span class="count" id="count" aria-hidden="true">1 / 19</span>
+  <button id="next" aria-label="下一頁">›</button>
+  <button id="fs" aria-label="全螢幕">⛶</button>
+  <span class="help">← → 翻頁　F 全螢幕　D 隱藏草稿標籤</span>
+</nav>
+<div class="sr" id="live" aria-live="polite"></div>
+
+<script type="module">
+const $ = (s, r = document) => r.querySelector(s);
+const PRINT = new URLSearchParams(location.search).has('print');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+const stage = $('#stage');
+const slides = [...document.querySelectorAll('.slide')];
+const total = slides.length;
+const pad = (n) => String(n).padStart(2, '0');
+const indexOf = (id) => slides.findIndex((s) => s.id === id);
+
+/* page chrome */
+slides.forEach((s, i) => {
+  if (!s.hasAttribute('data-nochrome')) {
+    s.insertAdjacentHTML('beforeend',
+      `<div class="hd-l">${s.dataset.sec || ''}</div><div class="ft-l">字裡行間的千年</div>` +
+      `<div class="pg"><b>${pad(i + 1)}</b> / ${pad(total)}</div>`);
+  }
+  s.setAttribute('aria-roledescription', 'slide');
+  s.setAttribute('aria-label', `${i + 1} / ${total}`);
+  s.querySelectorAll('.rv').forEach((el, k) => el.style.setProperty('--i', k));
+});
+
+/* fit the 1920×1080 stage into the window */
+let scale = 1;
+function fit() {
+  scale = PRINT ? 1 : Math.min(innerWidth / 1920, innerHeight / 1080);
+  stage.style.setProperty('--s', scale);
+  if (gl) gl.resize();
+}
+
+/* navigation */
+let cur = -1, gl = null;
+const live = $('#live'), count = $('#count');
+function go(i) {
+  i = Math.max(0, Math.min(total - 1, i));
+  if (i === cur) return;
+  const prev = slides[cur];
+  if (prev) { prev.classList.remove('on'); prev.inert = true; prev.setAttribute('aria-hidden', 'true'); }
+  const s = slides[i];
+  s.classList.add('on'); s.inert = false; s.removeAttribute('aria-hidden');
+  cur = i;
+  document.body.dataset.theme = s.classList.contains('dark') ? 'dark' : 'light';
+  history.replaceState(null, '', `#${i + 1}`);
+  count.textContent = `${i + 1} / ${total}`;
+  const title = s.querySelector('h1, h2');
+  live.textContent = `第 ${i + 1} 頁，共 ${total} 頁：${title ? title.textContent.replace(/\s+/g, ' ') : ''}`;
+  if (gl) gl.onSlide(s);
+  if (s.id === 's-six') setCh(0, true);
+}
+const fromHash = () => (parseInt(location.hash.slice(1), 10) || 1) - 1;
+
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-go]');
+  if (b) go(indexOf(b.dataset.go));
+});
+$('#prev').addEventListener('click', () => go(cur - 1));
+$('#next').addEventListener('click', () => go(cur + 1));
+function toggleFs() {
+  if (document.fullscreenElement) document.exitFullscreen();
+  else document.documentElement.requestFullscreen?.();
+}
+$('#fs').addEventListener('click', toggleFs);
+addEventListener('keydown', (e) => {
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  const onBtn = document.activeElement?.closest('button');
+  const k = e.key;
+  if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || (k === ' ' && !onBtn)) { e.preventDefault(); go(cur + 1); }
+  else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp' || k === 'Backspace') { e.preventDefault(); go(cur - 1); }
+  else if (k === 'Home') go(0);
+  else if (k === 'End') go(total - 1);
+  else if (k === 'f' || k === 'F') toggleFs();
+  else if (k === 'd' || k === 'D') document.body.classList.toggle('hide-drafts');
+});
+addEventListener('hashchange', () => go(fromHash()));
+let uiT = 0;
+addEventListener('mousemove', () => {
+  document.body.classList.add('ui');
+  clearTimeout(uiT);
+  uiT = setTimeout(() => document.body.classList.remove('ui'), 2200);
+});
+let sx = null;
+addEventListener('pointerdown', (e) => { sx = (e.pointerType !== 'mouse' && e.target.id !== 'gl') ? e.clientX : null; });
+addEventListener('pointerup', (e) => {
+  if (sx === null) return;
+  const dx = e.clientX - sx; sx = null;
+  if (Math.abs(dx) > 60) go(cur + (dx < 0 ? 1 : -1));
+});
+
+/* six chapters: the object follows the chapter you point at, and cycles by itself */
+const sixRows = [...document.querySelectorAll('.ch-row')];
+const sixCap = $('#six-cap');
+let chI = 0, chHold = false;
+function setCh(i, instant) {
+  chI = i;
+  sixRows.forEach((r, j) => r.classList.toggle('cur', j === i));
+  sixCap.textContent = sixRows[i].dataset.obj;
+  if (gl) gl.shape($('#s-six .gl-slot'), sixRows[i].dataset.shape, instant);
+}
+sixRows.forEach((r, j) => {
+  r.addEventListener('mouseenter', () => { chHold = true; setCh(j); });
+  r.addEventListener('focus', () => { chHold = true; setCh(j); });
+  r.addEventListener('mouseleave', () => { chHold = false; });
+  r.addEventListener('blur', () => { chHold = false; });
+});
+setInterval(() => {
+  if (slides[cur]?.id === 's-six' && !chHold && !reduce.matches) setCh((chI + 1) % sixRows.length);
+}, 3400);
+
+/* ---------- the halftone object: C++ (WebAssembly) computes, Three.js draws ---------- */
+async function initGL() {
+  const bytes = Uint8Array.from(atob(window.BOOK_WASM), (c) => c.charCodeAt(0));
+  const W = (await WebAssembly.instantiate(bytes, {})).instance.exports;
+  const THREE = await import('three');
+
+  const SHAPES = { book: 0, scroll: 1, codex: 2, globe: 3, stack: 4, jar: 5 };
+  const THEMES = {
+    light: { a: [0x17, 0x16, 0x0F], b: [0xC2, 0xA3, 0x78], tile: [0xF2, 0xEF, 0xE8] },
+    dark:  { a: [0xEC, 0xEA, 0xE3], b: [0xC2, 0xA3, 0x78], tile: [0x0E, 0x0F, 0x0C] },
+  };
+  const HALF = 1.0, VIEW = 1.9;                     // objects fill about 60% of their slot
+
+  const canvas = document.createElement('canvas');
+  canvas.id = 'gl';
+  canvas.setAttribute('aria-hidden', 'true');
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: PRINT });
+  renderer.setClearColor(0x000000, 0);
+  const scene = new THREE.Scene();
+  const FOV = 16, DIST = VIEW / (2 * Math.tan(THREE.MathUtils.degToRad(FOV / 2)));
+  const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 60);
+  camera.position.set(0, 0, DIST);
+
+  const geo = new THREE.CylinderGeometry(0.5, 0.5, 1, 18, 1);
+  geo.rotateX(Math.PI / 2);
+  const material = new THREE.ShaderMaterial({
+    vertexShader: `
+      attribute vec3 aColor;
+      varying vec3 vColor; varying float vShade;
+      void main() {
+        vec3 n = normalize(mat3(instanceMatrix) * normal);
+        float cap = smoothstep(0.6, 0.9, n.z);              // the printed face keeps the exact ink
+        vShade = mix(0.56 + 0.32 * max(dot(n, normalize(vec3(-0.45, 0.7, 0.55))), 0.0), 1.0, cap);
+        vColor = aColor;
+        gl_Position = projectionMatrix * modelViewMatrix * instanceMatrix * vec4(position, 1.0);
+      }`,
+    fragmentShader: `
+      varying vec3 vColor; varying float vShade;
+      void main() { gl_FragColor = vec4(vColor * vShade, 1.0); }`,
+  });
+  const tileGeo = new THREE.BoxGeometry(1, 1, 1);
+  const tileMat = new THREE.ShaderMaterial({
+    uniforms: { uColor: { value: new THREE.Vector3() } },
+    vertexShader: `
+      varying float vShade;
+      void main() {
+        vec3 n = normalize(mat3(instanceMatrix) * normal);
+        vShade = mix(0.9, 1.0, smoothstep(0.6, 0.9, n.z));
+        gl_Position = projectionMatrix * modelViewMatrix * instanceMatrix * vec4(position, 1.0);
+      }`,
+    fragmentShader: `
+      uniform vec3 uColor; varying float vShade;
+      void main() { gl_FragColor = vec4(uColor * vShade, 1.0); }`,
+  });
+
+  let mesh = null, tiles = null, colAttr = null, N = 0, pitchNow = 0;
+  function buildField(pitch) {
+    N = W.init(HALF, pitch);                          // every dot starts empty and grows back in
+    if (mesh && pitch === pitchNow) return;
+    pitchNow = pitch;
+    if (mesh) { scene.remove(mesh, tiles); mesh.dispose(); tiles.dispose(); }
+    const view = (ptr, n) => new Float32Array(W.memory.buffer, ptr, n);
+    colAttr = new THREE.InstancedBufferAttribute(view(W.colors(), N * 3), 3).setUsage(THREE.DynamicDrawUsage);
+    geo.setAttribute('aColor', colAttr);
+    mesh = new THREE.InstancedMesh(geo, material, N);
+    mesh.instanceMatrix = new THREE.InstancedBufferAttribute(view(W.matrices(), N * 16), 16).setUsage(THREE.DynamicDrawUsage);
+    tiles = new THREE.InstancedMesh(tileGeo, tileMat, N);
+    tiles.instanceMatrix = new THREE.InstancedBufferAttribute(view(W.tiles(), N * 16), 16).setUsage(THREE.DynamicDrawUsage);
+    mesh.frustumCulled = tiles.frustumCulled = false;
+    scene.add(mesh, tiles);
+  }
+  function theme(name) {
+    const t = THEMES[name];
+    W.set_colors(...t.a.map((v) => v / 255), ...t.b.map((v) => v / 255));
+    tileMat.uniforms.uColor.value.set(...t.tile.map((v) => v / 255));
+  }
+  let slotNow = null;
+  function size() {
+    if (!slotNow) return;
+    const w = slotNow.offsetWidth, h = slotNow.offsetHeight;
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2) * (PRINT ? 1 : scale) * (PRINT ? 2 : 1));
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+  function settle(n, t) { for (let k = 0; k < n; k++) W.step(t, 1 / 60); }
+  function flag() {
+    mesh.instanceMatrix.needsUpdate = true;
+    tiles.instanceMatrix.needsUpdate = true;
+    colAttr.needsUpdate = true;
+  }
+  function place(slot) {
+    slotNow = slot;
+    slot.appendChild(canvas);
+    size();
+    buildField(slot.offsetWidth >= 400 ? 0.022 : 0.062);
+    theme(slot.closest('.slide').classList.contains('dark') ? 'dark' : 'light');
+    W.set_shape(SHAPES[slot.dataset.shape], 1);
+  }
+
+  /* pointer: dots under the cursor lift and swell; a click sends a ripple */
+  const mouse = { x: 0, y: 0, sx: 0, sy: 0 }, ptr = { x: 0, y: 0, s: 0, target: 0 };
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), hitP = new THREE.Vector3();
+  const plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
+  function toWorld(e) {
+    const r = canvas.getBoundingClientRect();
+    ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(ndc, camera);
+    return ray.ray.intersectPlane(plane, hitP);
+  }
+  canvas.addEventListener('pointermove', (e) => { const p = toWorld(e); if (p) { ptr.x = p.x; ptr.y = p.y; ptr.target = 1; } });
+  canvas.addEventListener('pointerleave', () => { ptr.target = 0; });
+  canvas.addEventListener('click', (e) => { const p = toWorld(e); if (p) W.ripple(p.x, p.y); });
+  addEventListener('mousemove', (e) => { mouse.x = (e.clientX / innerWidth - 0.5) * 2; mouse.y = (e.clientY / innerHeight - 0.5) * 2; });
+
+  let last = performance.now(), anim = 0, moveT = 0, spot = '', themeNow = '';
+  function loop(now) {
+    requestAnimationFrame(loop);
+    const dt = Math.min((now - last) / 1000, 1 / 20);
+    last = now;
+    if (!canvas.isConnected || document.hidden || canvas.classList.contains('off') && !slotNow) return;
+    if (!reduce.matches) anim += dt;
+    ptr.s += (ptr.target - ptr.s) * Math.min(1, dt * 8);
+    W.pointer(ptr.x, ptr.y, ptr.s);
+    W.step(anim, dt);
+    flag();
+    const par = reduce.matches ? 0 : 1;
+    mouse.sx += (mouse.x * par - mouse.sx) * Math.min(1, dt * 3);
+    mouse.sy += (mouse.y * par - mouse.sy) * Math.min(1, dt * 3);
+    const yaw = THREE.MathUtils.degToRad(mouse.sx * 5), pitch = THREE.MathUtils.degToRad(-mouse.sy * 4);
+    camera.position.set(DIST * Math.sin(yaw) * Math.cos(pitch), DIST * Math.sin(pitch), DIST * Math.cos(yaw) * Math.cos(pitch));
+    camera.lookAt(0, 0, 0);
+    renderer.render(scene, camera);
+  }
+
+  return {
+    resize: size,
+    shape(slot, name, instant) {
+      if (slotNow !== slot) return;
+      W.set_shape(SHAPES[name], instant || reduce.matches ? 1 : 0);
+    },
+    onSlide(s) {
+      const slot = s.querySelector('.gl-slot');
+      clearTimeout(moveT);
+      if (!slot) {
+        canvas.classList.add('off');
+        moveT = setTimeout(() => { canvas.remove(); slotNow = null; spot = ''; }, 300);
+        return;
+      }
+      const th = s.classList.contains('dark') ? 'dark' : 'light';
+      if (slotNow && slot.dataset.spot === spot && th === themeNow) {   // same spot: keep the dots, just morph
+        slotNow = slot; slot.appendChild(canvas);
+        W.set_shape(SHAPES[slot.dataset.shape], reduce.matches ? 1 : 0);
+        canvas.classList.remove('off');                   // a quick back-and-forth may have left it faded out
+        return;
+      }
+      const wasShown = canvas.isConnected && !canvas.classList.contains('off');
+      canvas.classList.add('off');
+      moveT = setTimeout(() => {
+        place(slot);
+        spot = slot.dataset.spot; themeNow = th;
+        if (reduce.matches) settle(120, anim);
+        canvas.classList.remove('off');
+      }, wasShown ? 300 : 0);
+    },
+    async stills() {                                  // PDF: freeze each object into an image
+      for (const slot of document.querySelectorAll('.gl-slot')) {
+        place(slot);
+        settle(240, 2.0);
+        flag();
+        camera.position.set(0, 0, DIST); camera.lookAt(0, 0, 0);
+        renderer.render(scene, camera);
+        const img = new Image();
+        img.className = 'gl-still'; img.alt = '';
+        img.src = canvas.toDataURL('image/png');
+        await img.decode().catch(() => {});
+        slot.appendChild(img);
+      }
+      canvas.remove();
+    },
+    start() { requestAnimationFrame(loop); },
+  };
+}
+
+fit();
+addEventListener('resize', fit);
+try { gl = await initGL(); } catch (err) { console.warn('WebGL / WASM unavailable, slides still work:', err); gl = null; }
+
+if (PRINT) {
+  document.body.classList.add('print');
+  slides.forEach((s) => { s.classList.add('on'); s.inert = false; s.removeAttribute('aria-hidden'); });
+  await document.fonts.ready;
+  if (gl) await gl.stills();
+  document.title = 'READY';
+} else {
+  slides.forEach((s) => { s.inert = true; s.setAttribute('aria-hidden', 'true'); });
+  if (gl) gl.start();
+  go(fromHash());
+}
+</script>
+</body>
+</html>
